@@ -20,7 +20,9 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 import domain.Colores;
 import domain.Recursos;
@@ -190,19 +192,22 @@ public class VentanaEstadisticas extends JFrame {
 ///Tiempo entrenamientos
 	private void TiempoEntrenamiento() {
 		JPanel panel = new JPanel();
-		panel.setLayout(new GridLayout(6,1,5,10));
+		panel.setLayout(new GridLayout(5,1,5,10));
 		panel.setBorder(new EmptyBorder(10,10,10,10));
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
 		//Titulo
 		JPanel panelTitulo = new JPanel();
+		panelTitulo.setBackground(Colores.NEGRO_CARBON.getColor());
 		JLabel titulo = new JLabel("TIEMPOS DE ENTRENAMIENTOS");
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
-		titulo.setVerticalAlignment(SwingConstants.TOP);
+		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panelTitulo.add(titulo);
 		panelTitulo.setPreferredSize(new Dimension(600,40));
 		panelContenido.add(panelTitulo, BorderLayout.NORTH);
 		
-		//1
+		//1 Calendario
 		String[] dias = {"L", "M", "X", "J", "V", "S", "D"};
 		Object[][] datos = {
 				{"1 - 1h 30min", "2 - 0h", "3 - 1h 15min", "4 - 0h", "5 - 1h", "6 - 0h", "7 - 0h"},
@@ -210,31 +215,140 @@ public class VentanaEstadisticas extends JFrame {
 			    {"15 - 1h", "16 - 0h", "17 - 1h", "18 - 0h", "19 - 1h 30min", "20 - 0h", "21 - 0h"},
 			    {"22 - 1h", "23 - 0h", "24 - 1h", "25 - 0h", "26 - 1h", "27 - 0h", "28 - 0h"},
 		};
+		
 		JTable tabla = new JTable(datos, dias);
+
 		tabla.setRowHeight(40);
 		tabla.setFillsViewportHeight(true);
+
+		tabla.setBackground(Colores.NEGRO_CARBON.getColor());
+		tabla.setForeground(Colores.DORADO.getColor());
+		tabla.setFont(new Font("Arial", Font.BOLD, 14));
+
+		tabla.setSelectionBackground(Colores.DORADO.getColor());
+		tabla.setSelectionForeground(Colores.NEGRO_CARBON.getColor());
 		
-		JScrollPane scrollTabla = new JScrollPane(tabla);
-		scrollTabla.setBorder(BorderFactory.createTitledBorder("Calendario de entrenamiento"));
+		tabla.setGridColor(Colores.DORADO.getColor());
+		tabla.setShowGrid(true);
+		tabla.setIntercellSpacing(new Dimension(1, 1));
 		
-		//2
+		JTableHeader cabecera = tabla.getTableHeader();
+
+	    cabecera.setBackground(Colores.NEGRO_CARBON.getColor());
+	    cabecera.setForeground(Colores.BLANCO_CALIDO.getColor());
+	    cabecera.setFont(new Font("Arial", Font.BOLD, 16));
+
+	    cabecera.setBorder(
+	        BorderFactory.createLineBorder(
+	            Colores.DORADO.getColor(), 1
+	        )
+	    );
+	    
+	    DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+
+	        @Override
+	        public Component getTableCellRendererComponent(
+	                JTable table,
+	                Object value,
+	                boolean isSelected,
+	                boolean hasFocus,
+	                int row,
+	                int column) {
+
+	            super.getTableCellRendererComponent(
+	                table, value, isSelected, hasFocus, row, column
+	            );
+
+	            String contenido = value.toString();
+
+	            String[] partes = contenido.split(" - ", 2);
+
+	            if (partes.length == 2) {
+
+	                setText(
+	                    "<html><center>" +
+	                    "<font color='#F5E9D5'>" + partes[0] + "</font>" +
+	                    "<br>" +
+	                    "<font color='#D4AF70'>" + partes[1] + "</font>" +
+	                    "</center></html>"
+	                );
+	            }
+
+	            setHorizontalAlignment(SwingConstants.CENTER);
+	            setVerticalAlignment(SwingConstants.CENTER);
+
+	            setBackground(Colores.NEGRO_CARBON.getColor());
+
+	            setBorder(
+	                BorderFactory.createEmptyBorder(2, 2, 2, 2)
+	            );
+
+	            return this;
+	        }
+	    };
+	    
+	    for (int i = 0; i < tabla.getColumnCount(); i++) {
+	        tabla.getColumnModel().getColumn(i).setCellRenderer(renderer);
+	    }
+	    
+	    JScrollPane scrollTabla = new JScrollPane(tabla);
+
+	    // Borde exterior dorado con título
+	    TitledBorder bordeCalendario = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2),"Calendario de entrenamiento");
+
+	    bordeCalendario.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+	    bordeCalendario.setTitleFont(new Font("Arial", Font.BOLD, 14));
+
+	    scrollTabla.setBorder(bordeCalendario);
+
+	    // Fondo negro del JScrollPane y de su contenido
+		scrollTabla.setBackground(Colores.NEGRO_CARBON.getColor());
+		scrollTabla.setOpaque(true);
+	
+		scrollTabla.getViewport().setBackground(Colores.NEGRO_CARBON.getColor());
+		scrollTabla.getViewport().setOpaque(true);
+	
+		// Eliminar el borde interior predeterminado
+		scrollTabla.setViewportBorder(null);
+	
+		// Eliminar el borde predeterminado de la tabla
+		tabla.setBorder(BorderFactory.createEmptyBorder());
+	
+		// Fondo negro de la cabecera
+		cabecera.setBackground(Colores.NEGRO_CARBON.getColor());
+		cabecera.setOpaque(true);
+		
+		//2 Horas del mes
 		JPanel panelTotal = new JPanel();
 		panelTotal.setLayout(new GridLayout(1,2,5,5));
-		panelTotal.setBorder(BorderFactory.createTitledBorder("Horas totales del mes"));
+		panelTotal.setBackground(Colores.NEGRO_CARBON.getColor());
 		
-		JLabel hMes = new JLabel("Horas de este mes: ");
+		JLabel lblHorasMes = new JLabel("Horas totales del mes");
+		TitledBorder bordeHorasMes = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblHorasMes.getText());
+		bordeHorasMes.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelTotal.setBorder(bordeHorasMes);
+				
+		JLabel hMes = new JLabel("Horas de este mes ");
 		hMes.setHorizontalAlignment(SwingConstants.LEFT);
 		hMes.setVerticalAlignment(SwingConstants.CENTER);
 		JLabel total = new JLabel("18 horas y 45 minutos");
 		total.setFont(new Font("Arial", Font.BOLD, 25));
+		hMes.setForeground(Colores.BLANCO_CALIDO.getColor());
+		total.setForeground(Colores.DORADO.getColor());
 		panelTotal.add(hMes);
 		panelTotal.add(total);
 		
-		//3
+		//3 Horas por semana
 		JPanel panelSemanas = new JPanel();
-		panelSemanas.setBorder(BorderFactory.createTitledBorder("Horas por semana"));
-		
+		panelSemanas.setBackground(Colores.NEGRO_CARBON.getColor());
+
+		JLabel lblHorasSemana = new JLabel("Horas por semana");
+		TitledBorder bordeHorasSemana = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblHorasSemana.getText());
+		bordeHorasSemana.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelSemanas.setBorder(bordeHorasSemana);
+				
 		String[] semanas = {
+				"",
 			    "Semana 1",
 			    "Semana 2",
 			    "Semana 3",
@@ -245,12 +359,15 @@ public class VentanaEstadisticas extends JFrame {
 		JLabel horasSemana = new JLabel("");
 
 		horasSemana.setFont(new Font("Arial", Font.BOLD, 20));
+		horasSemana.setForeground(Colores.DORADO.getColor());
 
 		boxSemanas.addActionListener(e -> {
 
 		    String seleccion = (String) boxSemanas.getSelectedItem();
 
-		    if (seleccion.equals("Semana 1")) {
+		    if (seleccion.equals("")) {
+		    	horasSemana.setText("");
+		    } else if (seleccion.equals("Semana 1")) {
 		        horasSemana.setText("3 horas y 45 minutos");
 		    } else if (seleccion.equals("Semana 2")) {
 		        horasSemana.setText("3 horas y 50 minutos");
@@ -261,29 +378,52 @@ public class VentanaEstadisticas extends JFrame {
 		    }
 		});
 		
+		horasSemana.setFont(new Font("Arial", Font.BOLD, 25));
+		
 		panelSemanas.add(boxSemanas);
 		panelSemanas.add(horasSemana);
 		
-		//4
+		//4 Media por entrena
 		JPanel panelMedia = new JPanel();
-		panelMedia.setBorder(BorderFactory.createTitledBorder("Media por entrenamiento"));
 		panelMedia.setLayout(new GridLayout(1,2,5,5));
+		panelMedia.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblMediaEntrena = new JLabel("Media por entrenamiento");
+		TitledBorder bordeMediaEntrena = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblMediaEntrena.getText());
+		bordeMediaEntrena.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelMedia.setBorder(bordeMediaEntrena);
 		
 		JLabel media = new JLabel("1 hora y 20 minutos");
 		media.setFont(new Font("Arial", Font.BOLD, 25));
+		media.setForeground(Colores.DORADO.getColor());
 		
 		JLabel texto = new JLabel("Tiempo medio por entrenamiento");
 		texto.setHorizontalAlignment(SwingConstants.LEFT);
 		texto.setVerticalAlignment(SwingConstants.CENTER);
+		texto.setForeground(Colores.BLANCO_CALIDO.getColor());
 
 		panelMedia.add(texto);
 		panelMedia.add(media);
 		
-		//5
+		//5 Media descanso
 		JPanel panelDescanso = new JPanel();
-		panelDescanso.setBorder(BorderFactory.createTitledBorder("Media de descanso"));
-		JLabel descanso = new JLabel("2 minutos y 40 segundos");
+		panelDescanso.setLayout(new GridLayout(1,2,5,5));
+		panelDescanso.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblMediaDescanso = new JLabel("Media de descanso");
+		TitledBorder bordeMediaDescanso = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblMediaDescanso.getText());
+		bordeMediaDescanso.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelDescanso.setBorder(bordeMediaDescanso);
+		
+		JLabel descanso = new JLabel("2 minutos y 40 seg");
 		descanso.setFont(new Font("Arial", Font.BOLD, 25));
+		JLabel descs = new JLabel("Media de los descansos ");
+		descs.setHorizontalAlignment(SwingConstants.LEFT);
+		descs.setVerticalAlignment(SwingConstants.CENTER);
+		descanso.setForeground(Colores.DORADO.getColor());
+		descs.setForeground(Colores.BLANCO_CALIDO.getColor());
+		
+		panelDescanso.add(descs);
 		panelDescanso.add(descanso);
 		
 		//
@@ -296,7 +436,7 @@ public class VentanaEstadisticas extends JFrame {
 		// SCROLLPANE PRINCIPAL
 
 		JScrollPane scroll = new JScrollPane(panel);
-
+		
 		scroll.setVerticalScrollBarPolicy(
 		    JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
 		);
