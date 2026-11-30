@@ -10,6 +10,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.BorderFactory;
 
 import domain.Colores;
 import domain.Ejercicio;
@@ -30,9 +31,21 @@ public class VentanaHistorial extends JFrame {
 
         JPanel panelPrincipal = new JPanel(new BorderLayout(10, 10));
 
+     // Crear el título de la ventana
         JLabel titulo = new JLabel("Historial de entrenamientos", SwingConstants.CENTER);
         titulo.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 22));
-        panelPrincipal.add(titulo, BorderLayout.NORTH);
+
+        // Crear el panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        // Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 20));
+
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(titulo, BorderLayout.CENTER);
+        panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
 
         String[] columnas = {"Ejercicio", "Grupo Muscular", "Peso (kg)", "Series", "Repeticiones", "Fecha"};
 
@@ -54,6 +67,7 @@ public class VentanaHistorial extends JFrame {
         add(panelPrincipal);
         EstiloProgreso.aplicar(getContentPane());
         titulo.setForeground(Colores.DORADO.getColor());
+        reloj.setForeground(Colores.DORADO.getColor());
         Recursos.configurarAtajoCerrar(this);
     }
 
