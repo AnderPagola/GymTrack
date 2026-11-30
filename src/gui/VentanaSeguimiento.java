@@ -83,7 +83,7 @@ public class VentanaSeguimiento extends JFrame {
         panelCentro.setBackground(Colores.NEGRO_CARBON.getColor());
         panelCentro.setBorder(BorderFactory.createEmptyBorder(15, 30, 20, 30));
 
-        // 1. Panel izquierdo: Botones de entrenamiento
+        //Panel izquierdo: Botones de entrenamiento
         JPanel panelBotones = new JPanel(new GridLayout(3, 1, 15, 15));
         panelBotones.setBackground(Colores.NEGRO_CARBON.getColor());
         panelBotones.setBorder(BorderFactory.createTitledBorder("Entrenamientos"));
@@ -110,7 +110,7 @@ public class VentanaSeguimiento extends JFrame {
         panelBotones.add(botonHistorial);
         panelBotones.add(botonProgreso);
 
-        // 2. Panel derecho: Registro corporal conectado a domain.RegistroPeso
+        //Panel derecho: Registro corporal conectado a domain.RegistroPeso
         JPanel panelCorporal = new JPanel(new BorderLayout(10, 10));
         panelCorporal.setBackground(Colores.GRIS_OSCURO.getColor());
         panelCorporal.setBorder(BorderFactory.createTitledBorder("Control de Peso Corporal"));
