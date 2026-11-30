@@ -1,15 +1,20 @@
 package domain;
 
+import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
 import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
+import javax.swing.SwingConstants;
 
 import gui.Historial;
 import gui.Rutina;
@@ -17,9 +22,11 @@ import gui.VentanaEstadisticas;
 import gui.VentanaObjetivos;
 import gui.VentanaSeguimiento;
 
-public class Recursos extends JFrame {
-	public static JPanel crearPanelSur(JFrame ventanaActual, String pantallaActual) {		
-		JPanel panelSur = new JPanel(new GridLayout(1, 5));
+public class Recursos {
+
+    public static JPanel crearPanelSur(JFrame ventanaActual, String pantallaActual) {
+        JPanel panelSur = new JPanel(new GridLayout(1, 5, 3, 0));
+        panelSur.setBackground(Colores.NEGRO_CARBON.getColor());
 
         JButton btnProgreso = new JButton("Progreso");
         JButton btnRutinas = new JButton("Mis Rutinas");
@@ -27,22 +34,29 @@ public class Recursos extends JFrame {
         JButton btnStats = new JButton("Estadísticas");
         JButton btnObjetivos = new JButton("Objetivos");
 
-        // Deshabilitar el botón correspondiente a la ventana actual
+        // Asignar los mismos iconos de VentanaPrincipal ajustados a la barra inferior
+        estilizarBotonNavegacion(btnProgreso, "resources/icono_progreso.png", 20, 20);
+        estilizarBotonNavegacion(btnRutinas, "resources/icono_rutinas.png", 20, 20);
+        estilizarBotonNavegacion(btnHistorial, "resources/icono_historial.png", 20, 20);
+        estilizarBotonNavegacion(btnStats, "resources/icono_stats.png", 20, 20);
+        estilizarBotonNavegacion(btnObjetivos, "resources/icono_objetivos.png", 20, 20);
+
+        // Deshabilitar y atenuar el botón correspondiente a la ventana actual
         switch (pantallaActual) {
             case "Progreso":
-                btnProgreso.setEnabled(false);
+                marcarBotonActivo(btnProgreso);
                 break;
             case "Mis Rutinas":
-                btnRutinas.setEnabled(false);
+                marcarBotonActivo(btnRutinas);
                 break;
             case "Historial":
-                btnHistorial.setEnabled(false);
+                marcarBotonActivo(btnHistorial);
                 break;
             case "Estadísticas":
-                btnStats.setEnabled(false);
+                marcarBotonActivo(btnStats);
                 break;
             case "Objetivos":
-                btnObjetivos.setEnabled(false);
+                marcarBotonActivo(btnObjetivos);
                 break;
         }
 
@@ -72,7 +86,6 @@ public class Recursos extends JFrame {
             ventanaActual.dispose();
         });
 
-        // Añadir botones al panel
         panelSur.add(btnProgreso);
         panelSur.add(btnRutinas);
         panelSur.add(btnHistorial);
@@ -81,18 +94,42 @@ public class Recursos extends JFrame {
 
         return panelSur;
     }
-	public static void configurarAtajoCerrar(JFrame ventana) {
+
+    private static void estilizarBotonNavegacion(JButton boton, String ruta, int ancho, int alto) {
+        boton.setFont(new Font("Arial", Font.BOLD, 12));
+        boton.setBackground(Colores.DORADO.getColor());
+        boton.setForeground(Colores.NEGRO_CARBON.getColor());
+
+        ImageIcon icono = new ImageIcon(ruta);
+        Image imagen = icono.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
+        boton.setIcon(new ImageIcon(imagen));
+
+        boton.setHorizontalTextPosition(SwingConstants.CENTER);
+        boton.setVerticalTextPosition(SwingConstants.BOTTOM);
+        boton.setIconTextGap(4);
+        boton.setBorder(BorderFactory.createEmptyBorder(6, 4, 6, 4));
+        boton.setOpaque(true);
+        boton.setContentAreaFilled(true);
+        boton.setFocusPainted(false);
+    }
+
+    private static void marcarBotonActivo(JButton boton) {
+        boton.setEnabled(false);
+        boton.setBackground(Colores.GRIS_OSCURO.getColor());
+        boton.setForeground(Colores.GRIS_PLATA.getColor());
+    }
+
+    public static void configurarAtajoCerrar(JFrame ventana) {
         KeyStroke ctrlW = KeyStroke.getKeyStroke(KeyEvent.VK_W, KeyEvent.CTRL_DOWN_MASK);
-        
+
         ventana.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(ctrlW, "cerrarVentana");
         ventana.getRootPane().getActionMap().put("cerrarVentana", new AbstractAction() {
             private static final long serialVersionUID = 1L;
 
             @Override
             public void actionPerformed(ActionEvent e) {
-                ventana.dispose(); // Cierra la ventana
+                ventana.dispose();
             }
         });
     }
-	
 }
