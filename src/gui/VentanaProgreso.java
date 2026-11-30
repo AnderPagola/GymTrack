@@ -64,7 +64,6 @@ public class VentanaProgreso extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         
-        ///Adri, este es color del fondo
         JPanel panelTodo = new JPanel();
         panelTodo.setLayout(new BorderLayout());
         panelTodo.setBackground(Colores.NEGRO_CARBON.getColor());
@@ -118,6 +117,11 @@ public class VentanaProgreso extends JFrame {
         if (selectorEjercicio.getItemCount() > 0) {
             consultarProgreso();
         }
+        EstiloProgreso.aplicar(getContentPane());
+        titulo.setForeground(Colores.DORADO.getColor());
+        etiquetaPesoInicial.setForeground(Colores.DORADO.getColor());
+        etiquetaPesoMaximo.setForeground(Colores.DORADO.getColor());
+        etiquetaMejora.setForeground(Colores.DORADO.getColor());
         Recursos.configurarAtajoCerrar(this);
     }
 
@@ -186,7 +190,7 @@ public class VentanaProgreso extends JFrame {
         private ArrayList<DatoGrafica> registros = new ArrayList<>();
 
         public GraficaProgreso() {
-            setBackground(Color.WHITE);
+            setBackground(Colores.GRIS_OSCURO.getColor());
             setBorder(BorderFactory.createTitledBorder("Evolución del peso"));
         }
 
@@ -238,22 +242,22 @@ public class VentanaProgreso extends JFrame {
                 pesoMaximo += margen;
             }
 
-            g2.setColor(new Color(220, 220, 220));
+            g2.setColor(Colores.NEGRO_CARBON.getColor());
             for (int i = 0; i <= 5; i++) {
                 int y = margenSuperior + i * altoGrafica / 5;
                 g2.drawLine(margenIzquierdo, y, ancho - margenDerecho, y);
 
                 double valor = pesoMaximo - i * (pesoMaximo - pesoMinimo) / 5;
-                g2.setColor(Color.DARK_GRAY);
+                g2.setColor(Colores.BLANCO_CALIDO.getColor());
                 g2.drawString(String.format("%.1f", valor), 10, y + 5);
-                g2.setColor(new Color(220, 220, 220));
+                g2.setColor(Colores.NEGRO_CARBON.getColor());
             }
 
-            g2.setColor(Color.BLACK);
+            g2.setColor(Colores.GRIS_PLATA.getColor());
             g2.drawLine(margenIzquierdo, margenSuperior, margenIzquierdo, alto - margenInferior);
             g2.drawLine(margenIzquierdo, alto - margenInferior, ancho - margenDerecho, alto - margenInferior);
 
-            g2.setColor(new Color(40, 110, 200));
+            g2.setColor(Colores.DORADO.getColor());
             g2.setStroke(new BasicStroke(3));
 
             Point2D.Double puntoAnterior = null;
@@ -279,9 +283,9 @@ public class VentanaProgreso extends JFrame {
 
                 if (i == 0 || i == registros.size() - 1 || i == registros.size() / 2) {
                     String fecha = registros.get(i).fecha.format(DateTimeFormatter.ofPattern("dd/MM/yy"));
-                    g2.setColor(Color.DARK_GRAY);
+                    g2.setColor(Colores.BLANCO_CALIDO.getColor());
                     g2.drawString(fecha, (int) x - 25, alto - margenInferior + 20);
-                    g2.setColor(new Color(40, 110, 200));
+                    g2.setColor(Colores.DORADO.getColor());
                 }
 
                 puntoAnterior = puntoActual;
