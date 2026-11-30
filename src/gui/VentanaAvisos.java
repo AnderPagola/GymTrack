@@ -9,8 +9,10 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.BorderFactory;
 
 import domain.Recursos;
+import domain.Colores;
 
 
 public class VentanaAvisos extends JFrame {
@@ -27,7 +29,7 @@ public class VentanaAvisos extends JFrame {
     public VentanaAvisos() {
 
         setTitle("Avisos y Recordatorios");
-        setSize(600, 400);
+        setSize(600, 440);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
@@ -40,8 +42,25 @@ public class VentanaAvisos extends JFrame {
         ImageIcon iconoCompletado = new ImageIcon(iconoCompletadoOriginal.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH));
         ImageIcon iconoNoCompletado = new ImageIcon(iconoNoCompletadoOriginal.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH));
 
+        // Crear el panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        // Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 20));
+
+        // Crear el título de la ventana
         JLabel lblTitulo = new JLabel("AVISOS Y RECORDATORIOS", JLabel.CENTER);
-        add(lblTitulo, BorderLayout.NORTH);
+        lblTitulo.setForeground(Colores.BLANCO_CALIDO.getColor());
+        lblTitulo.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+
+        // Añadir el reloj arriba y el título debajo
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(lblTitulo, BorderLayout.CENTER);
+
+        // Añadir el panel superior a la ventana
+        add(panelSuperior, BorderLayout.NORTH);
 
         JPanel panelAvisos = new JPanel();
         panelAvisos.setLayout(new GridLayout(4, 2, 10, 10));
