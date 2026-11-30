@@ -62,8 +62,22 @@ public class VentanaSeguimiento extends JFrame {
         JLabel titulo = new JLabel("Seguimiento del progreso", SwingConstants.CENTER);
         titulo.setFont(new Font("Arial", Font.BOLD, 26));
         titulo.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 10));
-        panelPrincipal.add(titulo, BorderLayout.NORTH);
 
+        //Crear un panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+        
+        //Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10,10,0,20));
+        
+        //Añadir el reloj y el título al panel superior
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(titulo, BorderLayout.CENTER);
+        
+        panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
+        
+        
         // Panel central dividido en accesos (izquierda) y registro corporal (derecha)
         JPanel panelCentro = new JPanel(new GridLayout(1, 2, 20, 10));
         panelCentro.setBackground(Colores.NEGRO_CARBON.getColor());
@@ -151,6 +165,9 @@ public class VentanaSeguimiento extends JFrame {
         add(Recursos.crearPanelSur(this, "Progreso"), BorderLayout.SOUTH);
         EstiloProgreso.aplicar(getContentPane());
         titulo.setForeground(Colores.DORADO.getColor());
+        
+        reloj.setForeground(Colores.DORADO.getColor());
+        
         Recursos.configurarAtajoCerrar(this);
 
         setVisible(true);
