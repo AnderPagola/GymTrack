@@ -189,6 +189,37 @@ public class VentanaObjetivos extends JFrame {
 
         add(Recursos.crearPanelSur(this, "Objetivos"), BorderLayout.SOUTH);
 
+        // LISTENERS
+        btnAvisos.addActionListener(e -> {
+            new VentanaAvisos();
+        });
+        
+        btnActualizarFuerza.addActionListener(e -> {
+            actualizarObjetivo(
+                    txtObjetivoFuerza,
+                    txtActualFuerza,
+                    barraFuerza,
+                    lblEstadoFuerza);
+        });
+
+        btnActualizarVolumen.addActionListener(e -> {
+            actualizarObjetivo(
+                    txtObjetivoVolumen,
+                    txtActualVolumen,
+                    barraVolumen,
+                    lblEstadoVolumen);
+        });
+
+        btnActualizarPeso.addActionListener(e -> {
+            actualizarObjetivo(
+                    txtObjetivoPeso,
+                    txtActualPeso,
+                    barraPeso,
+                    lblEstadoPeso);
+        });
+        
+        
+        
         setVisible(true);
         Recursos.configurarAtajoCerrar(this);
     }
