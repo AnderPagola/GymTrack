@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.Image;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -23,6 +24,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.ImageIcon;
 
 import domain.Colores;
 import domain.Recursos;
@@ -106,6 +108,12 @@ public class VentanaSeguimiento extends JFrame {
             ventana.setVisible(true);
         });
 
+        // Añadir los iconos a los botones
+        configurarIcono(botonRegistrar, "resources/icono_registrar.png");
+        configurarIcono(botonHistorial, "resources/icono_historial.png");
+        configurarIcono(botonProgreso, "resources/icono_progreso.png");
+
+        // Añadir los botones al panel
         panelBotones.add(botonRegistrar);
         panelBotones.add(botonHistorial);
         panelBotones.add(botonProgreso);
@@ -171,6 +179,26 @@ public class VentanaSeguimiento extends JFrame {
         Recursos.configurarAtajoCerrar(this);
 
         setVisible(true);
+    }
+    
+    private void configurarIcono(JButton boton, String ruta) {
+    	//Cargar la imagen
+    	ImageIcon icono = new ImageIcon(ruta);
+    	
+    	//Ajustar el tamaño
+    	Image imagen = icono.getImage().getScaledInstance(40, 40, Image.SCALE_SMOOTH);
+    	
+    	//Añadir el icono al boton
+    	boton.setIcon(new ImageIcon(imagen));
+    	
+    	//Colocar el texto debajo del icono
+    	boton.setHorizontalTextPosition(SwingConstants.CENTER);
+    	boton.setVerticalTextPosition(SwingConstants.BOTTOM);
+    	
+    	//Separacion entre el icono y el texto
+    	boton.setIconTextGap(8); 
+    	boton.setFocusPainted(false);
+    
     }
 
 
