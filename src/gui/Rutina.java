@@ -99,10 +99,17 @@ public class Rutina extends JFrame {
         cabecera.setBackground(BLANCO);
         cabecera.setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
+        //Crear el titulo
         JLabel titulo = new JLabel("Mis Rutinas");
         titulo.setFont(new Font("Arial", Font.BOLD, 25));
-
+        
+        //Crear el reloj
+        JLabel reloj = Recursos.crearReloj();
+        
+        //Añadir el titulo a la izquierda
         cabecera.add(titulo, BorderLayout.WEST);
+        cabecera.add(reloj, BorderLayout.EAST);
+        
         panelPrincipal.add(cabecera, BorderLayout.NORTH);
     }
 
