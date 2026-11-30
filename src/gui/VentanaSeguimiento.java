@@ -20,6 +20,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
+import domain.Colores;
 import domain.Recursos;
 import domain.RegistroPeso;
 
@@ -35,7 +36,7 @@ public class VentanaSeguimiento extends JFrame {
 
     public VentanaSeguimiento() {
         setTitle("GymTrack - Seguimiento del progreso");
-        setSize(900, 600);
+        setSize(600, 600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
@@ -49,7 +50,7 @@ public class VentanaSeguimiento extends JFrame {
 
         // Panel principal
         JPanel panelPrincipal = new JPanel(new BorderLayout(10, 10));
-        panelPrincipal.setBackground(new Color(245, 245, 245));
+        panelPrincipal.setBackground(Colores.NEGRO_CARBON.getColor());
 
         // Título
         JLabel titulo = new JLabel("Seguimiento del progreso", SwingConstants.CENTER);
@@ -59,12 +60,12 @@ public class VentanaSeguimiento extends JFrame {
 
         // Panel central dividido en accesos (izquierda) y registro corporal (derecha)
         JPanel panelCentro = new JPanel(new GridLayout(1, 2, 20, 10));
-        panelCentro.setBackground(new Color(245, 245, 245));
+        panelCentro.setBackground(Colores.NEGRO_CARBON.getColor());
         panelCentro.setBorder(BorderFactory.createEmptyBorder(15, 30, 20, 30));
 
         // 1. Panel izquierdo: Botones de entrenamiento
         JPanel panelBotones = new JPanel(new GridLayout(3, 1, 15, 15));
-        panelBotones.setBackground(new Color(245, 245, 245));
+        panelBotones.setBackground(Colores.NEGRO_CARBON.getColor());
         panelBotones.setBorder(BorderFactory.createTitledBorder("Entrenamientos"));
 
         JButton botonRegistrar = new JButton("Registrar Entrenamiento");
@@ -91,11 +92,11 @@ public class VentanaSeguimiento extends JFrame {
 
         // 2. Panel derecho: Registro corporal conectado a domain.RegistroPeso
         JPanel panelCorporal = new JPanel(new BorderLayout(10, 10));
-        panelCorporal.setBackground(Color.WHITE);
+        panelCorporal.setBackground(Colores.GRIS_OSCURO.getColor());
         panelCorporal.setBorder(BorderFactory.createTitledBorder("Control de Peso Corporal"));
 
         JPanel formPeso = new JPanel(new GridLayout(3, 2, 8, 8));
-        formPeso.setBackground(Color.WHITE);
+        formPeso.setBackground(Colores.GRIS_OSCURO.getColor());
         formPeso.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         formPeso.add(new JLabel("Peso corporal (kg):"));
@@ -137,6 +138,8 @@ public class VentanaSeguimiento extends JFrame {
 
         // Barra inferior y atajo Ctrl + W desde domain.Recursos
         add(Recursos.crearPanelSur(this, "Progreso"), BorderLayout.SOUTH);
+        EstiloProgreso.aplicar(getContentPane());
+        titulo.setForeground(Colores.DORADO.getColor());
         Recursos.configurarAtajoCerrar(this);
 
         setVisible(true);
