@@ -97,16 +97,24 @@ public class VentanaRutina extends JFrame {
     }
 
     // CABECERA
+
     private void crearCabecera() {
         JPanel cabecera = new JPanel(new BorderLayout());
         cabecera.setBackground(FONDO);
         cabecera.setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
+        // Crear el título
         JLabel titulo = new JLabel("Mis Rutinas");
         titulo.setFont(new Font("Arial", Font.BOLD, 25));
         titulo.setForeground(BLANCO);
 
+        // Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+
+        // Añadir el título y el reloj
         cabecera.add(titulo, BorderLayout.WEST);
+        cabecera.add(reloj, BorderLayout.EAST);
+
         panelPrincipal.add(cabecera, BorderLayout.NORTH);
     }
 

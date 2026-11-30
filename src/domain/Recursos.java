@@ -5,16 +5,21 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.Timer;
 import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
+import javax.swing.event.AncestorEvent;
+import javax.swing.event.AncestorListener;
 
 import gui.Historial;
 import gui.VentanaRutina;
@@ -132,4 +137,56 @@ public class Recursos {
             }
         });
     }
+    
+	 public static JLabel crearReloj() {
+	
+	     //Crear la etiqueta del reloj
+	     JLabel reloj = new JLabel();
+	
+	     //Establecer el formato de la hora
+	     DateTimeFormatter formato =
+	         DateTimeFormatter.ofPattern("HH:mm:ss");
+	
+	     //Configurar el diseño del reloj
+	     reloj.setFont(new Font("Arial", Font.BOLD, 20));
+	     reloj.setForeground(Colores.DORADO.getColor());
+	     reloj.setHorizontalAlignment(SwingConstants.RIGHT);
+	
+	     //Mostrar la hora actual
+	     reloj.setText(LocalTime.now().format(formato));
+	
+	     //Actualizar la hora cada segundo
+	     Timer temporizador = new Timer(1000, e -> {
+	         reloj.setText(LocalTime.now().format(formato));
+	     });
+	
+	     //Controlar el temporizador al abrir y cerrar ventanas
+	     reloj.addAncestorListener(new AncestorListener() {
+	
+	         @Override
+	         public void ancestorAdded(AncestorEvent e) {
+	             reloj.setText(LocalTime.now().format(formato));
+	             temporizador.start();
+	         }
+	
+	         @Override
+	         public void ancestorRemoved(AncestorEvent e) {
+	             temporizador.stop();
+	         }
+	
+	         @Override
+	         public void ancestorMoved(AncestorEvent e) {
+	         }
+	     });
+	
+	     //Devolver el reloj creado
+	     return reloj;
+	 }
+
+    
+    
+    
+    
+    
+    
 }

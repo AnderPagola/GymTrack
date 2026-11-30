@@ -62,14 +62,28 @@ public class VentanaSeguimiento extends JFrame {
         JLabel titulo = new JLabel("Seguimiento del progreso", SwingConstants.CENTER);
         titulo.setFont(new Font("Arial", Font.BOLD, 26));
         titulo.setBorder(BorderFactory.createEmptyBorder(20, 10, 10, 10));
-        panelPrincipal.add(titulo, BorderLayout.NORTH);
 
+        //Crear un panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+        
+        //Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10,10,0,20));
+        
+        //Añadir el reloj y el título al panel superior
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(titulo, BorderLayout.CENTER);
+        
+        panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
+        
+        
         // Panel central dividido en accesos (izquierda) y registro corporal (derecha)
         JPanel panelCentro = new JPanel(new GridLayout(1, 2, 20, 10));
         panelCentro.setBackground(Colores.NEGRO_CARBON.getColor());
         panelCentro.setBorder(BorderFactory.createEmptyBorder(15, 30, 20, 30));
 
-        // 1. Panel izquierdo: Botones de entrenamiento
+        //Panel izquierdo: Botones de entrenamiento
         JPanel panelBotones = new JPanel(new GridLayout(3, 1, 15, 15));
         panelBotones.setBackground(Colores.NEGRO_CARBON.getColor());
         panelBotones.setBorder(BorderFactory.createTitledBorder("Entrenamientos"));
@@ -96,7 +110,7 @@ public class VentanaSeguimiento extends JFrame {
         panelBotones.add(botonHistorial);
         panelBotones.add(botonProgreso);
 
-        // 2. Panel derecho: Registro corporal conectado a domain.RegistroPeso
+        //Panel derecho: Registro corporal conectado a domain.RegistroPeso
         JPanel panelCorporal = new JPanel(new BorderLayout(10, 10));
         panelCorporal.setBackground(Colores.GRIS_OSCURO.getColor());
         panelCorporal.setBorder(BorderFactory.createTitledBorder("Control de Peso Corporal"));
@@ -151,6 +165,9 @@ public class VentanaSeguimiento extends JFrame {
         add(Recursos.crearPanelSur(this, "Progreso"), BorderLayout.SOUTH);
         EstiloProgreso.aplicar(getContentPane());
         titulo.setForeground(Colores.DORADO.getColor());
+        
+        reloj.setForeground(Colores.DORADO.getColor());
+        
         Recursos.configurarAtajoCerrar(this);
 
         setVisible(true);
@@ -366,10 +383,6 @@ public class VentanaSeguimiento extends JFrame {
 	  	}
 	}
 
-
-    
-    
-    
 
     public static List<RegistroPeso> getRegistrosPeso() {
         return new ArrayList<>(registrosPeso);

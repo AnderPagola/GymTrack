@@ -18,6 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.plaf.ColorUIResource;
 
 import domain.Colores;
 import domain.Ejercicio;
@@ -40,7 +41,7 @@ public class VentanaRegistro extends JFrame {
 
     public VentanaRegistro() {
         setTitle("GymTrack - Registrar entrenamiento");
-        setSize(500, 430);
+        setSize(500, 470);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -48,9 +49,23 @@ public class VentanaRegistro extends JFrame {
         JPanel panelPrincipal = new JPanel(new BorderLayout(10, 10));
         panelPrincipal.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
+        //Crear el titulo de la ventana
         JLabel titulo = new JLabel("Registrar entrenamiento", SwingConstants.CENTER);
         titulo.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 22));
-        panelPrincipal.add(titulo, BorderLayout.NORTH);
+        
+        //Crear el panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+        
+        //Crear el reloj
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(0,0,10,0));
+        
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(titulo, BorderLayout.CENTER);
+        panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
+        
+        
 
         JPanel panelFormulario = new JPanel(new GridLayout(6, 2, 10, 15));
 
@@ -94,6 +109,8 @@ public class VentanaRegistro extends JFrame {
         add(panelPrincipal);
         EstiloProgreso.aplicar(getContentPane());
         titulo.setForeground(Colores.DORADO.getColor());
+        reloj.setForeground(Colores.DORADO.getColor());
+        
         Recursos.configurarAtajoCerrar(this);
     }
 

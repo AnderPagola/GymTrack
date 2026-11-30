@@ -45,24 +45,37 @@ public class VentanaEstadisticas extends JFrame {
 	
 	public VentanaEstadisticas() {
 		setSize(600,600);
-		setTitle("Mis rutinas");
+		setTitle("Estadisticas");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setVisible(true);
 		setLayout(new BorderLayout());
 		
 		//Panel norte
-		JPanel panelNorte = new JPanel();
+		// Crear el panel superior
+		JPanel panelNorte = new JPanel(new BorderLayout());
 		panelNorte.setBackground(Colores.NEGRO_CARBON.getColor());
-		panelNorte.setLayout(new GridLayout(1,1));
-		panelNorte.setPreferredSize(new Dimension(400,100));
+		panelNorte.setPreferredSize(new Dimension(400, 130));
+
+		// Crear el reloj digital
+		JLabel reloj = Recursos.crearReloj();
+		reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 20));
+
+		// Crear el título de la ventana
 		JLabel texto = new JLabel("Estadísticas");
-		panelNorte.add(texto);
 		texto.setHorizontalAlignment(SwingConstants.CENTER);
 		texto.setVerticalAlignment(SwingConstants.CENTER);
 		texto.setFont(new Font("Arial", Font.BOLD, 50));
 		texto.setForeground(Colores.BLANCO_CALIDO.getColor());
+
+		// Añadir el reloj arriba y el título en el centro
+		panelNorte.add(reloj, BorderLayout.NORTH);
+		panelNorte.add(texto, BorderLayout.CENTER);
+
+		// Añadir el panel superior a la ventana
 		add(panelNorte, BorderLayout.NORTH);
+		
+		
 		
 		add(Recursos.crearPanelSur(this, "Estadísticas"), BorderLayout.SOUTH);
 		
@@ -120,6 +133,7 @@ public class VentanaEstadisticas extends JFrame {
 			panelContenido.repaint();
 		});
 		Recursos.configurarAtajoCerrar(this);
+		setVisible(true);
 	}
 	
 	//Contenido de cada elección

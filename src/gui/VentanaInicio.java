@@ -27,7 +27,7 @@ public class VentanaInicio extends JFrame {
     public VentanaInicio() {
 
         setTitle("Inicio de Sesión");
-        setSize(400, 250);
+        setSize(400, 290);
         setResizable(false);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -67,8 +67,20 @@ public class VentanaInicio extends JFrame {
         btnIniciarSesion = new JButton("Iniciar Sesión");
         btnIniciarSesion.setBackground(Colores.DORADO.getColor());
 
-        // Organización
-        panelTodo.add(lblTitulo, BorderLayout.NORTH);
+        // Crear el panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        // Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 20));
+
+        // Añadir el reloj arriba y el título debajo
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(lblTitulo, BorderLayout.CENTER);
+
+        // Organización de la ventana
+        panelTodo.add(panelSuperior, BorderLayout.NORTH);
         panelTodo.add(panelFormulario, BorderLayout.CENTER);
         panelTodo.add(btnIniciarSesion, BorderLayout.SOUTH);
         

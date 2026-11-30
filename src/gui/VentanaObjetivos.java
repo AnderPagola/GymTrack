@@ -12,15 +12,15 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.JTextField;
+import javax.swing.BorderFactory;
 
 import domain.Recursos;
+import domain.Colores;
 
 
 public class VentanaObjetivos extends JFrame {
 
-	/**
-	 * 
-	 */
+	
 	private static final long serialVersionUID = 1L;
 	// VARIABLES
     private JButton btnActualizarFuerza;
@@ -48,7 +48,7 @@ public class VentanaObjetivos extends JFrame {
     public VentanaObjetivos() {
 
         setTitle("Objetivos");
-        setSize(700, 550);
+        setSize(600, 600);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
@@ -70,9 +70,18 @@ public class VentanaObjetivos extends JFrame {
         	avisos.setVisible(true);
         });
 
+        // Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 20));
+
+        // Añadir el reloj en la parte superior
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+
+        // Añadir el título y el botón de avisos
         panelSuperior.add(lblTitulo, BorderLayout.CENTER);
         panelSuperior.add(btnAvisos, BorderLayout.EAST);
 
+        // Añadir el panel superior a la ventana
         add(panelSuperior, BorderLayout.NORTH);
 
         // PANEL CENTRAL
@@ -240,8 +249,10 @@ public class VentanaObjetivos extends JFrame {
 
         cambiarColorLabels(this);
         
-        setVisible(true);
+        reloj.setForeground(Colores.DORADO.getColor());
+        
         Recursos.configurarAtajoCerrar(this);
+        setVisible(true);
     }
     
     // METODO AUXILIAR PARA DARLE FUNCIONALIDAD A LA BARRA DE PROGRESO
