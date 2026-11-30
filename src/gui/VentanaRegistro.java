@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
+import domain.Colores;
 import domain.Ejercicio;
 import domain.Entrenamiento;
 import domain.GrupoMuscular;
@@ -91,6 +92,8 @@ public class VentanaRegistro extends JFrame {
         botonGuardar.addActionListener(e -> guardarEntrenamiento());
 
         add(panelPrincipal);
+        EstiloProgreso.aplicar(getContentPane());
+        titulo.setForeground(Colores.DORADO.getColor());
         Recursos.configurarAtajoCerrar(this);
     }
 
