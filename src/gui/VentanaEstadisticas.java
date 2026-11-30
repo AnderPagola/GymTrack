@@ -5,10 +5,14 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics2D;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -132,6 +136,13 @@ public class VentanaEstadisticas extends JFrame {
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
 		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		
+		ImageIcon icono = new ImageIcon("resources/icono_volumen_semana.png");
+		ImageIcon iconoBlanco = convertirIconoBlanco(icono);
+		Image imagen = iconoBlanco.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+		titulo.setIcon(new ImageIcon(imagen));
+		titulo.setHorizontalTextPosition(SwingConstants.LEFT);
+		titulo.setIconTextGap(12);
+		
 		//2
 		JPanel panelVolumen = new JPanel();
 		JLabel lblVolumen = new JLabel("Volumen");
@@ -203,6 +214,14 @@ public class VentanaEstadisticas extends JFrame {
 		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
 		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
+		
+		ImageIcon icono = new ImageIcon("resources/icono_tiempo_entrenas.png");
+		ImageIcon iconoBlanco = convertirIconoBlanco(icono);
+		Image imagen = iconoBlanco.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+		titulo.setIcon(new ImageIcon(imagen));
+		titulo.setHorizontalTextPosition(SwingConstants.LEFT);
+		titulo.setIconTextGap(12);
+		
 		panelTitulo.add(titulo);
 		panelTitulo.setPreferredSize(new Dimension(600,40));
 		panelContenido.add(panelTitulo, BorderLayout.NORTH);
@@ -461,6 +480,13 @@ public class VentanaEstadisticas extends JFrame {
 		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		
+		ImageIcon icono = new ImageIcon("resources/icono_series_reps.png");
+		ImageIcon iconoBlanco = convertirIconoBlanco(icono);
+		Image imagen = iconoBlanco.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+		titulo.setIcon(new ImageIcon(imagen));
+		titulo.setHorizontalTextPosition(SwingConstants.LEFT);
+		titulo.setIconTextGap(12);
+		
 		//2
 		JPanel panelSeries = new JPanel();
 		panelSeries.setLayout(new GridLayout(1,2));
@@ -519,6 +545,13 @@ public class VentanaEstadisticas extends JFrame {
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
 		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panel.add(titulo, BorderLayout.NORTH);
+		
+		ImageIcon icono = new ImageIcon("resources/icono_pesos.png");
+		ImageIcon iconoBlanco = convertirIconoBlanco(icono);
+		Image imagen = iconoBlanco.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+		titulo.setIcon(new ImageIcon(imagen));
+		titulo.setHorizontalTextPosition(SwingConstants.LEFT);
+		titulo.setIconTextGap(12);
 		
 		JPanel panelBox = new JPanel();
 		panelBox.setLayout(new BorderLayout());
@@ -711,6 +744,13 @@ public class VentanaEstadisticas extends JFrame {
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
 		panel.add(titulo);
 		
+		ImageIcon icono = new ImageIcon("resources/icono_records.png");
+		ImageIcon iconoBlanco = convertirIconoBlanco(icono);
+		Image imagen = iconoBlanco.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+		titulo.setIcon(new ImageIcon(imagen));
+		titulo.setHorizontalTextPosition(SwingConstants.LEFT);
+		titulo.setIconTextGap(12);
+		
 		//Press de banca
 		JPanel press = new JPanel();
 		press.setBackground(Colores.NEGRO_CARBON.getColor());
@@ -779,6 +819,13 @@ public class VentanaEstadisticas extends JFrame {
 	    titulo.setHorizontalAlignment(SwingConstants.CENTER);
 	    titulo.setVerticalAlignment(SwingConstants.CENTER);
 	    panel.add(titulo);
+	    
+		ImageIcon icono = new ImageIcon("resources/icono_progreso_musculo.png");
+		ImageIcon iconoBlanco = convertirIconoBlanco(icono);
+		Image imagen = iconoBlanco.getImage().getScaledInstance(30, 30, Image.SCALE_SMOOTH);
+		titulo.setIcon(new ImageIcon(imagen));
+		titulo.setHorizontalTextPosition(SwingConstants.LEFT);
+		titulo.setIconTextGap(12);
 	    
 	    JPanel panelDatos = new JPanel();
 	    panelDatos.setLayout(new GridLayout(2,2));
@@ -881,6 +928,34 @@ public class VentanaEstadisticas extends JFrame {
 	    panelDatos.add(datosBrazos);
 
 	    panelContenido.add(panel, BorderLayout.CENTER);
+	}
+	
+	//Con IA
+	private ImageIcon convertirIconoBlanco(ImageIcon icono) {
+
+	    BufferedImage original = new BufferedImage(
+	        icono.getIconWidth(),
+	        icono.getIconHeight(),
+	        BufferedImage.TYPE_INT_ARGB
+	    );
+
+	    Graphics2D g = original.createGraphics();
+	    g.drawImage(icono.getImage(), 0, 0, null);
+	    g.dispose();
+
+	    for (int y = 0; y < original.getHeight(); y++) {
+	        for (int x = 0; x < original.getWidth(); x++) {
+
+	            int pixel = original.getRGB(x, y);
+	            int alpha = (pixel >> 24) & 0xff;
+
+	            if (alpha > 0) {
+	                original.setRGB(x, y, (alpha << 24) | 0x00F5E9D5);
+	            }
+	        }
+	    }
+
+	    return new ImageIcon(original);
 	}
 
 }
