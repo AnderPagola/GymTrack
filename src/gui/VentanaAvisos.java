@@ -49,21 +49,25 @@ public class VentanaAvisos extends JFrame {
         panelAvisos.add(new JLabel("Organizar el entrenamiento de mañana"));
         btnEntrenamiento = new JButton("No completado");
         btnEntrenamiento.setIcon(iconoNoCompletado);
+        btnEntrenamiento.setBackground(Color.RED);
         panelAvisos.add(btnEntrenamiento);
 
         panelAvisos.add(new JLabel("Beber al menos 2 litros de agua"));
         btnAgua = new JButton("No completado");
         btnAgua.setIcon(iconoNoCompletado);
+        btnAgua.setBackground(Color.RED);
         panelAvisos.add(btnAgua);
 
         panelAvisos.add(new JLabel("Dormir 8 horas"));
         btnDormir = new JButton("No completado");
         btnDormir.setIcon(iconoNoCompletado);
+        btnDormir.setBackground(Color.RED);
         panelAvisos.add(btnDormir);
 
         panelAvisos.add(new JLabel("Nuevo récord personal"));
         btnRecord = new JButton("No completado");
         btnRecord.setIcon(iconoNoCompletado);
+        btnRecord.setBackground(Color.RED);
         panelAvisos.add(btnRecord);
 
         add(panelAvisos, BorderLayout.CENTER);
@@ -137,39 +141,7 @@ public class VentanaAvisos extends JFrame {
 
         add(Recursos.crearPanelSur(this, ""), BorderLayout.SOUTH);
 
-        // CAMBIAR ESTADO
-
-        btnEntrenamiento.addActionListener(e -> {
-            if (btnEntrenamiento.getText().equals("No completado")) {
-                btnEntrenamiento.setText("Completado");
-            } else {
-                btnEntrenamiento.setText("No completado");
-            }
-        });
-
-        btnAgua.addActionListener(e -> {
-            if (btnAgua.getText().equals("No completado")) {
-                btnAgua.setText("Completado");
-            } else {
-                btnAgua.setText("No completado");
-            }
-        });
-
-        btnDormir.addActionListener(e -> {
-            if (btnDormir.getText().equals("No completado")) {
-                btnDormir.setText("Completado");
-            } else {
-                btnDormir.setText("No completado");
-            }
-        });
-
-        btnRecord.addActionListener(e -> {
-            if (btnRecord.getText().equals("No completado")) {
-                btnRecord.setText("Completado");
-            } else {
-                btnRecord.setText("No completado");
-            }
-        });
+        
         Recursos.configurarAtajoCerrar(this);
         setVisible(true);
     }
