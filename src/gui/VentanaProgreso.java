@@ -83,8 +83,16 @@ public class VentanaProgreso extends JFrame {
         panelSeleccion.add(selectorEjercicio);
         panelSeleccion.add(botonConsultar);
 
+        //Crear el panel superior
         JPanel panelSuperior = new JPanel(new BorderLayout());
-        panelSuperior.add(titulo, BorderLayout.NORTH);
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        //Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(titulo, BorderLayout.CENTER);
         panelSuperior.add(panelSeleccion, BorderLayout.SOUTH);
 
         etiquetaPesoInicial = new JLabel("Peso inicial: --");
@@ -122,6 +130,8 @@ public class VentanaProgreso extends JFrame {
         etiquetaPesoInicial.setForeground(Colores.DORADO.getColor());
         etiquetaPesoMaximo.setForeground(Colores.DORADO.getColor());
         etiquetaMejora.setForeground(Colores.DORADO.getColor());
+        reloj.setForeground(Colores.DORADO.getColor());
+        
         Recursos.configurarAtajoCerrar(this);
     }
 
