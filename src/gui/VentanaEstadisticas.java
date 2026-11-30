@@ -510,15 +510,19 @@ public class VentanaEstadisticas extends JFrame {
 	private void Pesos() {
 		JPanel panel = new JPanel();
 		panel.setLayout(new BorderLayout());
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
+		
 		JLabel titulo = new JLabel("PESOS");
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
 		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panel.add(titulo, BorderLayout.NORTH);
 		
 		
 		JPanel panelBox = new JPanel();
 		panelBox.setLayout(new BorderLayout());
+		panelBox.setBackground(Colores.NEGRO_CARBON.getColor());
 		panel.add(panelBox, BorderLayout.CENTER);
 
 		String[] partes = {
