@@ -511,6 +511,7 @@ public class VentanaEstadisticas extends JFrame {
 		JPanel panel = new JPanel();
 		panel.setLayout(new BorderLayout());
 		panel.setBackground(Colores.NEGRO_CARBON.getColor());
+		panel.setOpaque(true);
 		
 		JLabel titulo = new JLabel("PESOS");
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -519,11 +520,12 @@ public class VentanaEstadisticas extends JFrame {
 		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panel.add(titulo, BorderLayout.NORTH);
 		
-		
 		JPanel panelBox = new JPanel();
 		panelBox.setLayout(new BorderLayout());
 		panelBox.setBackground(Colores.NEGRO_CARBON.getColor());
+		panelBox.setOpaque(true);
 		panel.add(panelBox, BorderLayout.CENTER);
+		
 
 		String[] partes = {
 				"",
@@ -534,6 +536,9 @@ public class VentanaEstadisticas extends JFrame {
 		};
 		JComboBox<String> box = new JComboBox<>(partes);
 		box.setPreferredSize(new Dimension(150,30));
+//		box.setBackground(Colores.NEGRO_CARBON.getColor());
+//	    box.setForeground(Colores.BLANCO_CALIDO.getColor());
+	    box.setFont(new Font("Arial", Font.BOLD, 14));
 		panelBox.add(box, BorderLayout.NORTH);
 		
 		String[] ejpecho = {
@@ -581,9 +586,84 @@ public class VentanaEstadisticas extends JFrame {
 		};
 		
 		JTable tabla = new JTable(modelo);
-		tabla.setRowHeight(35);
+		tabla.setRowHeight(40);
+	    tabla.setBackground(Colores.NEGRO_CARBON.getColor());
+	    tabla.setForeground(Colores.BLANCO_CALIDO.getColor());
+	    tabla.setFont(new Font("Arial", Font.BOLD, 14));
+	    
+	    tabla.setSelectionBackground(Colores.DORADO.getColor());
+	    tabla.setSelectionForeground(Colores.NEGRO_CARBON.getColor());
+	    
+	    tabla.setGridColor(Colores.BLANCO_CALIDO.getColor());
+	    tabla.setShowGrid(true);
+	    tabla.setIntercellSpacing(new Dimension(1, 1));
+	    tabla.setBorder(BorderFactory.createLineBorder(Colores.BLANCO_CALIDO.getColor(), 1));
+	    
+	    JTableHeader cabecera = tabla.getTableHeader();
+	    cabecera.setBackground(Colores.NEGRO_CARBON.getColor());
+	    cabecera.setForeground(Colores.BLANCO_CALIDO.getColor());
+	    cabecera.setFont(new Font("Arial", Font.BOLD, 15));
+	    cabecera.setBorder(BorderFactory.createLineBorder(Colores.BLANCO_CALIDO.getColor(), 1));
+	    cabecera.setOpaque(true);
+	    
+	    DefaultTableCellRenderer rendererEjercicios = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable table, Object value,
+                    boolean isSelected, boolean hasFocus,
+                    int row, int column) {
+
+                super.getTableCellRendererComponent(
+                    table, value, isSelected, hasFocus, row, column
+                );
+
+                setForeground(Colores.BLANCO_CALIDO.getColor());
+                setBackground(Colores.NEGRO_CARBON.getColor());
+                setFont(new Font("Arial", Font.BOLD, 14));
+                setHorizontalAlignment(SwingConstants.CENTER);
+
+                if (isSelected) {
+                    setBackground(Colores.DORADO.getColor());
+                    setForeground(Colores.NEGRO_CARBON.getColor());
+                }
+
+                return this;
+            }
+        };
+        
+        DefaultTableCellRenderer rendererPesos = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable table, Object value,
+                    boolean isSelected, boolean hasFocus,
+                    int row, int column) {
+
+                super.getTableCellRendererComponent(
+                    table, value, isSelected, hasFocus, row, column
+                );
+
+                setForeground(Colores.DORADO.getColor());
+                setBackground(Colores.NEGRO_CARBON.getColor());
+                setFont(new Font("Arial", Font.BOLD, 17));
+                setHorizontalAlignment(SwingConstants.CENTER);
+
+                if (isSelected) {
+                    setBackground(Colores.DORADO.getColor());
+                    setForeground(Colores.NEGRO_CARBON.getColor());
+                }
+
+                return this;
+            }
+        };
+        
+        tabla.getColumnModel().getColumn(0).setCellRenderer(rendererEjercicios);
+
+        tabla.getColumnModel().getColumn(1).setCellRenderer(rendererPesos);
 		
 		JScrollPane scrollTabla = new JScrollPane(tabla);
+		scrollTabla.setBackground(Colores.NEGRO_CARBON.getColor());
+	    scrollTabla.getViewport().setBackground(Colores.NEGRO_CARBON.getColor());
+	    scrollTabla.setBorder(BorderFactory.createLineBorder(Colores.BLANCO_CALIDO.getColor(), 1));
 		panelBox.add(scrollTabla, BorderLayout.CENTER);
 
 
