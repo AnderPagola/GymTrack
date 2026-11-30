@@ -11,6 +11,7 @@ import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
+import domain.Colores;
 import domain.Ejercicio;
 import domain.Entrenamiento;
 import domain.Recursos;
@@ -51,6 +52,8 @@ public class VentanaHistorial extends JFrame {
         cargarEntrenamientos();
 
         add(panelPrincipal);
+        EstiloProgreso.aplicar(getContentPane());
+        titulo.setForeground(Colores.DORADO.getColor());
         Recursos.configurarAtajoCerrar(this);
     }
 
