@@ -64,6 +64,11 @@ public class VentanaObjetivos extends JFrame {
 
         btnAvisos = new JButton("Avisos");
         btnAvisos.setBackground(Color.RED);
+        btnAvisos.addActionListener(e->{
+        	VentanaAvisos avisos=new VentanaAvisos();
+        	this.dispose();
+        	avisos.setVisible(true);
+        });
 
         panelSuperior.add(lblTitulo, BorderLayout.CENTER);
         panelSuperior.add(btnAvisos, BorderLayout.EAST);
@@ -178,6 +183,12 @@ public class VentanaObjetivos extends JFrame {
         btnObjetivos.setEnabled(false);
         
 
+        // COLOR DE FONDO 
+        panelSuperior.setBackground(Color.BLACK);
+        panelCentral.setBackground(Color.BLACK);
+        panelFuerza.setBackground(Color.BLACK);
+        panelVolumen.setBackground(Color.BLACK);
+        panelPeso.setBackground(Color.BLACK);
         
         panelInferior.add(btnProgreso);
         panelInferior.add(btnRutinas);
@@ -218,7 +229,16 @@ public class VentanaObjetivos extends JFrame {
                     lblEstadoPeso);
         });
         
-        
+        // COLOR DE LETRA
+        getContentPane().setBackground(Color.BLACK);
+
+        panelSuperior.setBackground(Color.BLACK);
+        panelCentral.setBackground(Color.BLACK);
+        panelFuerza.setBackground(Color.BLACK);
+        panelVolumen.setBackground(Color.BLACK);
+        panelPeso.setBackground(Color.BLACK);
+
+        cambiarColorLabels(this);
         
         setVisible(true);
         Recursos.configurarAtajoCerrar(this);
@@ -305,4 +325,18 @@ public class VentanaObjetivos extends JFrame {
     	}
     }
     
+    private void cambiarColorLabels(java.awt.Container contenedor) {
+
+        for (java.awt.Component c : contenedor.getComponents()) {
+
+            if (c instanceof JLabel) {
+                ((JLabel) c).setForeground(Color.WHITE);
+            }
+
+            if (c instanceof java.awt.Container) {
+                cambiarColorLabels((java.awt.Container) c);
+            }
+        }
+    }
 }
+

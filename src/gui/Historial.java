@@ -19,9 +19,12 @@ import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
+import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
+import domain.Colores;
 import domain.Ejercicio;
 import domain.Entrenamiento;
 import domain.GrupoMuscular;
@@ -42,14 +45,21 @@ public class Historial extends JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
+        getContentPane().setBackground(Colores.NEGRO_CARBON.getColor());
 
         cargarEntrenamientos();
 
         JPanel panelnorth = new JPanel();
-        panelnorth.setBorder(BorderFactory.createTitledBorder("Mis Entrenamientos"));
-        panelnorth.setBackground(Color.gray);
-        panelnorth.setPreferredSize(new Dimension(0, 120));
-        panelnorth.setLayout(new BorderLayout());
+        TitledBorder bordeNorte = BorderFactory.createTitledBorder(
+            BorderFactory.createLineBorder(Colores.DORADO.getColor()),
+            "Mis Entrenamientos"
+        );
+        bordeNorte.setTitleColor(Colores.DORADO.getColor());
+        bordeNorte.setTitleFont(new Font("Arial", Font.BOLD, 14));
+        panelnorth.setBorder(bordeNorte);
+        panelnorth.setBackground(Colores.NEGRO_CARBON.getColor());
+        panelnorth.setPreferredSize(new Dimension(0, 140));
+        panelnorth.setLayout(new BorderLayout(0, 8));
 
         String[] columnas = {"L", "M", "M", "J", "V", "S", "D"};
 
@@ -77,6 +87,11 @@ public class Historial extends JFrame {
         tablaCalendario = new JTable(modeloTabla);
         tablaCalendario.setRowHeight(40);
         tablaCalendario.setFont(new Font("Arial", Font.BOLD, 16));
+        tablaCalendario.setBackground(Colores.GRIS_OSCURO.getColor());
+        tablaCalendario.setForeground(Colores.BLANCO_CALIDO.getColor());
+        tablaCalendario.setGridColor(Colores.GRIS_PLATA.getColor());
+        tablaCalendario.setSelectionBackground(Colores.DORADO.getColor());
+        tablaCalendario.setSelectionForeground(Colores.NEGRO_CARBON.getColor());
 
         DefaultTableCellRenderer centrado = new DefaultTableCellRenderer();
         centrado.setHorizontalAlignment(SwingConstants.CENTER);
@@ -87,17 +102,26 @@ public class Historial extends JFrame {
                            .setCellRenderer(centrado);
         }
 
-        ((DefaultTableCellRenderer) tablaCalendario.getTableHeader()
-                .getDefaultRenderer())
+        JTableHeader header = tablaCalendario.getTableHeader();
+        header.setBackground(Colores.NEGRO_CARBON.getColor());
+        header.setForeground(Colores.DORADO.getColor());
+        header.setFont(new Font("Arial", Font.BOLD, 14));
+        ((DefaultTableCellRenderer) header.getDefaultRenderer())
                 .setHorizontalAlignment(SwingConstants.CENTER);
+
         tablaCalendario.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         JScrollPane scroll = new JScrollPane(tablaCalendario);
+        scroll.getViewport().setBackground(Colores.GRIS_OSCURO.getColor());
+        scroll.setBorder(BorderFactory.createLineBorder(Colores.GRIS_OSCURO.getColor()));
         panelnorth.add(scroll, BorderLayout.CENTER);
 
         JButton botonantes = new JButton("Semana pasada");
         JButton botonactual = new JButton("Semana actual");
         JButton botondespues = new JButton("Semana siguente");
+        estilizarBotonDorado(botonantes);
+        estilizarBotonDorado(botonactual);
+        estilizarBotonDorado(botondespues);
 
         botonantes.addActionListener(e -> {
             diaI -= 7;
@@ -135,18 +159,21 @@ public class Historial extends JFrame {
         });
 
         JPanel panelsur2 = new JPanel();
+        panelsur2.setBackground(Colores.NEGRO_CARBON.getColor());
         panelsur2.setLayout(new GridLayout(1, 3, 20, 20));
         panelsur2.add(botonantes);
         panelsur2.add(botonactual);
         panelsur2.add(botondespues);
         panelnorth.add(panelsur2, BorderLayout.SOUTH);
 
-        JPanel panelcentro = new JPanel();
-        panelcentro.setBackground(Color.white);
+        JPanel panelcentro = new JPanel(new BorderLayout());
+        panelcentro.setBackground(Colores.GRIS_OSCURO.getColor());
+        panelcentro.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
 
         trabajoDia.setEditable(false);
-        trabajoDia.setFont(new Font("Arial", Font.PLAIN, 16));
-        panelcentro.setLayout(new BorderLayout());
+        trabajoDia.setFont(new Font("Arial", Font.PLAIN, 18));
+        trabajoDia.setBackground(Colores.GRIS_OSCURO.getColor());
+        trabajoDia.setForeground(Colores.BLANCO_CALIDO.getColor());
         panelcentro.add(trabajoDia, BorderLayout.NORTH);
         tablaCalendario.setRowSelectionAllowed(true);
         tablaCalendario.setColumnSelectionAllowed(true);
@@ -241,5 +268,12 @@ public class Historial extends JFrame {
         } else {
             trabajoDia.setText("Día " + diaSeleccionado + "\n\nSin entrenamiento registrado.");
         }
+    }
+    private void estilizarBotonDorado(JButton boton) {
+        boton.setBackground(Colores.DORADO.getColor());
+        boton.setForeground(Colores.NEGRO_CARBON.getColor());
+        boton.setFont(new Font("Arial", Font.BOLD, 13));
+        boton.setFocusPainted(false);
+        boton.setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
     }
 }

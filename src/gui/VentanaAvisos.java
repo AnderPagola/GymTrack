@@ -141,8 +141,31 @@ public class VentanaAvisos extends JFrame {
 
         add(Recursos.crearPanelSur(this, ""), BorderLayout.SOUTH);
 
+        // CAMBIO DE COLOR 
+        getContentPane().setBackground(Color.BLACK);
+
+        panelAvisos.setBackground(Color.BLACK);
+        panelInferior.setBackground(Color.BLACK);
+
+        lblTitulo.setForeground(Color.WHITE);
+
+        cambiarColorLabels(this);
         
         Recursos.configurarAtajoCerrar(this);
         setVisible(true);
+    }
+    
+    private void cambiarColorLabels(java.awt.Container contenedor) {
+
+        for (java.awt.Component c : contenedor.getComponents()) {
+
+            if (c instanceof JLabel) {
+                ((JLabel) c).setForeground(Color.WHITE);
+            }
+
+            if (c instanceof java.awt.Container) {
+                cambiarColorLabels((java.awt.Container) c);
+            }
+        }
     }
 }
