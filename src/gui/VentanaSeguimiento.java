@@ -33,6 +33,7 @@ public class VentanaSeguimiento extends JFrame {
     private JTextField txtPesoCorporal;
     private JTextField txtPorcentajeGrasa;
     private DefaultTableModel modeloPeso;
+    private JTable tablaPeso;
 
     public VentanaSeguimiento() {
         setTitle("GymTrack - Seguimiento del progreso");
@@ -42,11 +43,7 @@ public class VentanaSeguimiento extends JFrame {
         setLayout(new BorderLayout());
 
         // Cargar datos iniciales de ejemplo si la lista está vacía
-        if (registrosPeso.isEmpty()) {
-            registrosPeso.add(new RegistroPeso(LocalDate.now().minusWeeks(2), 80.2, 16.5));
-            registrosPeso.add(new RegistroPeso(LocalDate.now().minusWeeks(1), 79.8, 16.1));
-            registrosPeso.add(new RegistroPeso(LocalDate.now(), 79.5, 15.8));
-        }
+        
 
         // Panel principal
         JPanel panelPrincipal = new JPanel(new BorderLayout(10, 10));
@@ -123,11 +120,16 @@ public class VentanaSeguimiento extends JFrame {
         };
 
         JTable tablaPeso = new JTable(modeloPeso);
+        tablaPeso.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         JScrollPane scrollPeso = new JScrollPane(tablaPeso);
 
         panelCorporal.add(formPeso, BorderLayout.NORTH);
         panelCorporal.add(scrollPeso, BorderLayout.CENTER);
-
+        
+        JButton botonEliminarPeso = new JButton("Eliminar Medición");
+        botonEliminarPeso.addActionListener(e -> eliminarRegistroPeso());
+        panelCorporal.add(botonEliminarPeso, BorderLayout.SOUTH);
+        
         actualizarTablaPeso();
 
         panelCentro.add(panelBotones);
@@ -145,7 +147,30 @@ public class VentanaSeguimiento extends JFrame {
         setVisible(true);
     }
 
-    private void agregarRegistroPeso() {
+    private void eliminarRegistroPeso() {
+    	//Obtener fila seleccionada
+    	int filaSeleccionada = tablaPeso.getSelectedRow();
+    	
+    	//Comprobar si se ha seleccionado una fila
+    	if(filaSeleccionada == 1) {
+    		JOptionPane.showMessageDialog(this, "Debes seleccionar una medición para eliminarla.");
+    		return;
+    	}
+    	//Solicitar confirmacion al usuario
+    	int confirmacion = JOptionPane.showConfirmDialog(this, 
+    			"¿Estas seguro de que quieres eliminar esta medición?", "Eliminar medicion",
+    			JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+    	//Comprobar si el usuario ha confirmado
+    	if(confirmacion == JOptionPane.YES_OPTION) {
+    		int indice = tablaPeso.convertRowIndexToModel(filaSeleccionada);
+    		registrosPeso.remove(indice);
+    		actualizarTablaPeso();
+    		JOptionPane.showMessageDialog(this, "Medición eliminada correctamente.");
+    	}
+    
+    }
+
+	private void agregarRegistroPeso() {
         try {
             double peso = Double.parseDouble(txtPesoCorporal.getText().trim());
             double grasa = Double.parseDouble(txtPorcentajeGrasa.getText().trim());
