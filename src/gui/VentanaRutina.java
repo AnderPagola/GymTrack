@@ -21,19 +21,21 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
+import domain.Colores;
 import domain.Ejercicio;
 import domain.GrupoMuscular;
 import domain.PlanRutina;
 import domain.Recursos;
 
-public class Rutina extends JFrame {
+public class VentanaRutina extends JFrame {
     private static final long serialVersionUID = 1L;
 
     // Colores
-    private final Color AZUL = new Color(65, 85, 220);
-    private final Color FONDO = new Color(245, 246, 250);
-    private final Color BLANCO = Color.WHITE;
+    private final Color DORADO = Colores.DORADO.getColor();
+    private final Color FONDO = Colores.NEGRO_CARBON.getColor();
+    private final Color BLANCO = Colores.BLANCO_CALIDO.getColor();
 
     // Paneles principales
     private JPanel panelPrincipal;
@@ -53,18 +55,19 @@ public class Rutina extends JFrame {
     private JLabel lblTiempo = new JLabel("02:30");
     private static Thread hiloDescanso;
     private static int segundos = 150;
-    private static Rutina ventanaActual;
+    private static VentanaRutina ventanaActual;
     private static boolean iniciado = false;
     
     private JButton iniciar = new JButton("Iniciar");
     private JButton parar = new JButton("Pausar");
     private JButton reiniciar = new JButton("Reiniciar");
 
-    public Rutina() {
+    public VentanaRutina() {
         setTitle("GYMTRACK - Gestión de rutinas");
         setSize(600, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        UIManager.put("Button.disabledText", Color.DARK_GRAY);  //Linea hecha con IA(chatGPT)
 
         // Inicialización de objetos PlanRutina y Ejercicio de domain
         rutinaPierna = new PlanRutina("Pierna y abdomen", "Entrenamiento de tren inferior", GrupoMuscular.PIERNA, DayOfWeek.MONDAY);
@@ -96,11 +99,12 @@ public class Rutina extends JFrame {
     // CABECERA
     private void crearCabecera() {
         JPanel cabecera = new JPanel(new BorderLayout());
-        cabecera.setBackground(BLANCO);
+        cabecera.setBackground(FONDO);
         cabecera.setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
         JLabel titulo = new JLabel("Mis Rutinas");
         titulo.setFont(new Font("Arial", Font.BOLD, 25));
+        titulo.setForeground(BLANCO);
 
         cabecera.add(titulo, BorderLayout.WEST);
         panelPrincipal.add(cabecera, BorderLayout.NORTH);
@@ -165,42 +169,57 @@ public class Rutina extends JFrame {
 
     private JButton crearBotonRutina(String titulo, String texto) {
         JButton boton = new JButton(titulo + " - " + texto);
-        boton.setFont(new Font("Arial", Font.PLAIN, 16));
-        boton.setBackground(BLANCO);
+        boton.setFont(new Font("Arial", Font.BOLD, 16));
+        
+        boton.setBackground(DORADO);
+        boton.setForeground(BLANCO);
+        boton.setOpaque(true);
+        boton.setContentAreaFilled(true);
         boton.setFocusPainted(false);
-        boton.setBorder(BorderFactory.createLineBorder(new Color(220, 220, 220)));
+        boton.setBorder(BorderFactory.createLineBorder(DORADO));
         return boton;
     }
 
     // PANEL DE EJERCICIOS
     private void crearPanelEjercicios() {
         panelEjercicios = new JPanel(new BorderLayout(10, 10));
-        panelEjercicios.setBackground(BLANCO);
+        panelEjercicios.setBackground(FONDO);
         panelEjercicios.setBorder(
             BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(220, 220, 220)),
+                BorderFactory.createLineBorder(DORADO),
                 BorderFactory.createEmptyBorder(15, 15, 15, 15)
             )
         );
 
         JLabel titulo = new JLabel("Ejercicios");
         titulo.setFont(new Font("Arial", Font.BOLD, 20));
+        titulo.setForeground(BLANCO);
         panelEjercicios.add(titulo, BorderLayout.NORTH);
 
         modeloEjercicios = new DefaultListModel<>();
         listaEjercicios = new JList<>(modeloEjercicios);
         listaEjercicios.setFont(new Font("Arial", Font.PLAIN, 16));
         listaEjercicios.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        listaEjercicios.setBackground(FONDO);
+        listaEjercicios.setForeground(BLANCO);
+        listaEjercicios.setSelectionBackground(DORADO);
+        listaEjercicios.setSelectionForeground(FONDO);
 
         JScrollPane scroll = new JScrollPane(listaEjercicios);
+        scroll.setBorder(BorderFactory.createLineBorder(DORADO));
         panelEjercicios.add(scroll, BorderLayout.CENTER);
 
         JPanel botones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        botones.setBackground(BLANCO);
+        botones.setBackground(FONDO);
 
         JButton anadir = new JButton("Añadir");
         JButton editar = new JButton("Editar");
         JButton eliminar = new JButton("Eliminar");
+        
+        formatoBoton(anadir);
+        formatoBoton(editar);
+        formatoBoton(eliminar);
 
         botones.add(anadir);
         botones.add(editar);
@@ -268,12 +287,21 @@ public class Rutina extends JFrame {
     // Crear panel de descanso
 	 private JPanel crearPanelDescanso() {
 	     JPanel panel = new JPanel(new FlowLayout());
+	     panel.setBackground(FONDO);
 	
 	     ventanaActual = this;
 	
 	     lblTiempo.setFont(new Font("Arial", Font.BOLD, 24));
+	     lblTiempo.setForeground(DORADO);
 	
-	     panel.add(new JLabel("Descanso:"));
+	     JLabel descanso = (new JLabel("Descanso:"));
+	     descanso.setForeground(BLANCO);
+	     
+	     formatoBoton(iniciar);
+	     formatoBoton(parar);
+	     formatoBoton(reiniciar);
+	     
+	     panel.add(descanso);
 	     panel.add(lblTiempo);
 	     panel.add(iniciar);
 	     panel.add(parar);
@@ -306,6 +334,17 @@ public class Rutina extends JFrame {
 	
 	     return panel;
 	 }
+	 
+	//Funcion para no repetir el mismo codigo de colores y
+	//estilo en todos los botones
+	 private void formatoBoton(JButton boton) {
+		    boton.setFont(new Font("Arial", Font.BOLD, 14));
+		    boton.setBackground(DORADO);
+		    boton.setForeground(BLANCO);
+		    boton.setOpaque(true);
+		    boton.setContentAreaFilled(true);
+		    boton.setFocusPainted(false);
+		}
 	
 	// Parte de función corregida con IA(chatGPT)
 	// Iniciar descanso

@@ -17,7 +17,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 
 import gui.Historial;
-import gui.Rutina;
+import gui.VentanaRutina;
 import gui.VentanaEstadisticas;
 import gui.VentanaObjetivos;
 import gui.VentanaSeguimiento;
@@ -67,7 +67,7 @@ public class Recursos {
         });
 
         btnRutinas.addActionListener(e -> {
-            new Rutina().setVisible(true);
+            new VentanaRutina().setVisible(true);
             ventanaActual.dispose();
         });
 
