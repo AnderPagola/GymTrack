@@ -19,8 +19,12 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
+import domain.Colores;
 import domain.Recursos;
 
 public class VentanaEstadisticas extends JFrame {
@@ -43,10 +47,9 @@ public class VentanaEstadisticas extends JFrame {
 		setVisible(true);
 		setLayout(new BorderLayout());
 		
-		
 		//Panel norte
 		JPanel panelNorte = new JPanel();
-		panelNorte.setBackground(Color.BLACK);
+		panelNorte.setBackground(Colores.NEGRO_CARBON.getColor());
 		panelNorte.setLayout(new GridLayout(1,1));
 		panelNorte.setPreferredSize(new Dimension(400,100));
 		JLabel texto = new JLabel("Estadísticas");
@@ -54,7 +57,7 @@ public class VentanaEstadisticas extends JFrame {
 		texto.setHorizontalAlignment(SwingConstants.CENTER);
 		texto.setVerticalAlignment(SwingConstants.CENTER);
 		texto.setFont(new Font("Arial", Font.BOLD, 50));
-		texto.setForeground(Color.WHITE);
+		texto.setForeground(Colores.BLANCO_CALIDO.getColor());
 		add(panelNorte, BorderLayout.NORTH);
 		
 		add(Recursos.crearPanelSur(this, "Estadísticas"), BorderLayout.SOUTH);
@@ -62,9 +65,11 @@ public class VentanaEstadisticas extends JFrame {
 		//Panel contenido
 		JPanel panelGeneral = new JPanel();
 		panelGeneral.setLayout(new BorderLayout());
+		panelGeneral.setBackground(Colores.NEGRO_CARBON.getColor());
 		add(panelGeneral, BorderLayout.CENTER);
 		
 		panelContenido.setLayout(new BorderLayout());
+		panelContenido.setBackground(Colores.NEGRO_CARBON.getColor());
 		label.setHorizontalAlignment(SwingConstants.CENTER);
 		panelContenido.add(label, BorderLayout.NORTH);
 		panelGeneral.add(panelContenido, BorderLayout.CENTER);
@@ -75,7 +80,7 @@ public class VentanaEstadisticas extends JFrame {
 			"Tiempo entrenamiento",
 			"Series y repeticiones",
 			"Pesos",
-			"Records",
+			"Récords",
 			"Progreso por músculo",
 		};
 		JComboBox<String> box = new JComboBox<>(stats);
@@ -99,7 +104,7 @@ public class VentanaEstadisticas extends JFrame {
 			} else if(seleccion.equals("Pesos")) {
 				Pesos();
 //				label.setText("PESOS");
-			} else if(seleccion.equals("Records")) {
+			} else if(seleccion.equals("Récords")) {
 				Records();
 //				label.setText("RECORDS");
 			} else if(seleccion.equals("Progreso por músculo")) {
@@ -114,46 +119,67 @@ public class VentanaEstadisticas extends JFrame {
 	}
 	
 	//Contenido de cada elección
+///Volumen semana
 	private void VolumenSemana() {
 		JPanel panel = new JPanel();
 		panel.setLayout(new GridLayout(3,1,5,5));
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
 		
 		//1
 		JLabel titulo = new JLabel("VOLUMEN DE LA SEMANA");
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
-		titulo.setVerticalAlignment(SwingConstants.TOP);
+		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		
 		//2
 		JPanel panelVolumen = new JPanel();
-		panelVolumen.setBorder(BorderFactory.createTitledBorder("Volumen"));
+		JLabel lblVolumen = new JLabel("Volumen");
+
+//		panelVolumen.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblVolumen.getText()));
+		TitledBorder bordeVolumen = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblVolumen.getText());
+		bordeVolumen.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelVolumen.setBorder(bordeVolumen);
+		
 		panelVolumen.setLayout(new GridLayout(1,2));
+		panelVolumen.setBackground(Colores.NEGRO_CARBON.getColor());
 		
 		JLabel volumen = new JLabel("Volumen total:");
+		volumen.setForeground(Colores.BLANCO_CALIDO.getColor());
 		volumen.setHorizontalAlignment(SwingConstants.LEFT);
 		volumen.setVerticalAlignment(SwingConstants.CENTER);
 		panelVolumen.add(volumen);
 		
 		JLabel cant = new JLabel("12.500kg");
 		cant.setFont(new Font("Arial", Font.BOLD, 20));
+		cant.setForeground(Colores.DORADO.getColor());
 		panelVolumen.add(cant);
 		
 		//3
 		JPanel panelCant = new JPanel();
+		panelCant.setBackground(Colores.NEGRO_CARBON.getColor());
 		panelCant.setLayout(new GridLayout(1,3,5,5));
-		panelCant.setBorder(BorderFactory.createTitledBorder("Progreso"));
+		
+		JLabel lblCant = new JLabel("Progreso");
+		TitledBorder bordeCant = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblCant.getText());
+		bordeCant.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		
+		panelCant.setBorder(bordeCant);
 		
 		JLabel comparacion = new JLabel("Aumento de esta semana: ");
 		comparacion.setHorizontalAlignment(SwingConstants.LEFT);
 		comparacion.setVerticalAlignment(SwingConstants.CENTER);
+		comparacion.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panelCant.add(comparacion);
 		
 		JLabel cantMas = new JLabel("500kg");
 		cantMas.setFont(new Font("Arial", Font.BOLD, 20));
+		cantMas.setForeground(Colores.DORADO.getColor());
 		panelCant.add(cantMas);
 		
 		JLabel cantPor = new JLabel("+4%");
 		cantPor.setFont(new Font("Arial", Font.BOLD, 20));
+		cantPor.setForeground(Colores.DORADO.getColor());
 		panelCant.add(cantPor);
 		
 		panel.add(titulo);
@@ -163,21 +189,25 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(panel);
 	}
 	
+///Tiempo entrenamientos
 	private void TiempoEntrenamiento() {
 		JPanel panel = new JPanel();
-		panel.setLayout(new GridLayout(6,1,5,10));
+		panel.setLayout(new GridLayout(5,1,5,10));
 		panel.setBorder(new EmptyBorder(10,10,10,10));
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
 		//Titulo
 		JPanel panelTitulo = new JPanel();
+		panelTitulo.setBackground(Colores.NEGRO_CARBON.getColor());
 		JLabel titulo = new JLabel("TIEMPOS DE ENTRENAMIENTOS");
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
-		titulo.setVerticalAlignment(SwingConstants.TOP);
+		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panelTitulo.add(titulo);
 		panelTitulo.setPreferredSize(new Dimension(600,40));
 		panelContenido.add(panelTitulo, BorderLayout.NORTH);
 		
-		//1
+		//1 Calendario
 		String[] dias = {"L", "M", "X", "J", "V", "S", "D"};
 		Object[][] datos = {
 				{"1 - 1h 30min", "2 - 0h", "3 - 1h 15min", "4 - 0h", "5 - 1h", "6 - 0h", "7 - 0h"},
@@ -185,31 +215,140 @@ public class VentanaEstadisticas extends JFrame {
 			    {"15 - 1h", "16 - 0h", "17 - 1h", "18 - 0h", "19 - 1h 30min", "20 - 0h", "21 - 0h"},
 			    {"22 - 1h", "23 - 0h", "24 - 1h", "25 - 0h", "26 - 1h", "27 - 0h", "28 - 0h"},
 		};
+		
 		JTable tabla = new JTable(datos, dias);
+
 		tabla.setRowHeight(40);
 		tabla.setFillsViewportHeight(true);
+
+		tabla.setBackground(Colores.NEGRO_CARBON.getColor());
+		tabla.setForeground(Colores.DORADO.getColor());
+		tabla.setFont(new Font("Arial", Font.BOLD, 14));
+
+		tabla.setSelectionBackground(Colores.DORADO.getColor());
+		tabla.setSelectionForeground(Colores.NEGRO_CARBON.getColor());
 		
-		JScrollPane scrollTabla = new JScrollPane(tabla);
-		scrollTabla.setBorder(BorderFactory.createTitledBorder("Calendario de entrenamiento"));
+		tabla.setGridColor(Colores.DORADO.getColor());
+		tabla.setShowGrid(true);
+		tabla.setIntercellSpacing(new Dimension(1, 1));
 		
-		//2
+		JTableHeader cabecera = tabla.getTableHeader();
+
+	    cabecera.setBackground(Colores.NEGRO_CARBON.getColor());
+	    cabecera.setForeground(Colores.BLANCO_CALIDO.getColor());
+	    cabecera.setFont(new Font("Arial", Font.BOLD, 16));
+
+	    cabecera.setBorder(
+	        BorderFactory.createLineBorder(
+	            Colores.DORADO.getColor(), 1
+	        )
+	    );
+	    
+	    DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+
+	        @Override
+	        public Component getTableCellRendererComponent(
+	                JTable table,
+	                Object value,
+	                boolean isSelected,
+	                boolean hasFocus,
+	                int row,
+	                int column) {
+
+	            super.getTableCellRendererComponent(
+	                table, value, isSelected, hasFocus, row, column
+	            );
+
+	            String contenido = value.toString();
+
+	            String[] partes = contenido.split(" - ", 2);
+
+	            if (partes.length == 2) {
+
+	                setText(
+	                    "<html><center>" +
+	                    "<font color='#F5E9D5'>" + partes[0] + "</font>" +
+	                    "<br>" +
+	                    "<font color='#D4AF70'>" + partes[1] + "</font>" +
+	                    "</center></html>"
+	                );
+	            }
+
+	            setHorizontalAlignment(SwingConstants.CENTER);
+	            setVerticalAlignment(SwingConstants.CENTER);
+
+	            setBackground(Colores.NEGRO_CARBON.getColor());
+
+	            setBorder(
+	                BorderFactory.createEmptyBorder(2, 2, 2, 2)
+	            );
+
+	            return this;
+	        }
+	    };
+	    
+	    for (int i = 0; i < tabla.getColumnCount(); i++) {
+	        tabla.getColumnModel().getColumn(i).setCellRenderer(renderer);
+	    }
+	    
+	    JScrollPane scrollTabla = new JScrollPane(tabla);
+
+	    // Borde exterior dorado con título
+	    TitledBorder bordeCalendario = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2),"Calendario de entrenamiento");
+
+	    bordeCalendario.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+	    bordeCalendario.setTitleFont(new Font("Arial", Font.BOLD, 14));
+
+	    scrollTabla.setBorder(bordeCalendario);
+
+	    // Fondo negro del JScrollPane y de su contenido
+		scrollTabla.setBackground(Colores.NEGRO_CARBON.getColor());
+		scrollTabla.setOpaque(true);
+	
+		scrollTabla.getViewport().setBackground(Colores.NEGRO_CARBON.getColor());
+		scrollTabla.getViewport().setOpaque(true);
+	
+		// Eliminar el borde interior predeterminado
+		scrollTabla.setViewportBorder(null);
+	
+		// Eliminar el borde predeterminado de la tabla
+		tabla.setBorder(BorderFactory.createEmptyBorder());
+	
+		// Fondo negro de la cabecera
+		cabecera.setBackground(Colores.NEGRO_CARBON.getColor());
+		cabecera.setOpaque(true);
+		
+		//2 Horas del mes
 		JPanel panelTotal = new JPanel();
 		panelTotal.setLayout(new GridLayout(1,2,5,5));
-		panelTotal.setBorder(BorderFactory.createTitledBorder("Horas totales del mes"));
+		panelTotal.setBackground(Colores.NEGRO_CARBON.getColor());
 		
-		JLabel hMes = new JLabel("Horas de este mes: ");
+		JLabel lblHorasMes = new JLabel("Horas totales del mes");
+		TitledBorder bordeHorasMes = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblHorasMes.getText());
+		bordeHorasMes.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelTotal.setBorder(bordeHorasMes);
+				
+		JLabel hMes = new JLabel("Horas de este mes ");
 		hMes.setHorizontalAlignment(SwingConstants.LEFT);
 		hMes.setVerticalAlignment(SwingConstants.CENTER);
 		JLabel total = new JLabel("18 horas y 45 minutos");
 		total.setFont(new Font("Arial", Font.BOLD, 25));
+		hMes.setForeground(Colores.BLANCO_CALIDO.getColor());
+		total.setForeground(Colores.DORADO.getColor());
 		panelTotal.add(hMes);
 		panelTotal.add(total);
 		
-		//3
+		//3 Horas por semana
 		JPanel panelSemanas = new JPanel();
-		panelSemanas.setBorder(BorderFactory.createTitledBorder("Horas por semana"));
-		
+		panelSemanas.setBackground(Colores.NEGRO_CARBON.getColor());
+
+		JLabel lblHorasSemana = new JLabel("Horas por semana");
+		TitledBorder bordeHorasSemana = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblHorasSemana.getText());
+		bordeHorasSemana.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelSemanas.setBorder(bordeHorasSemana);
+				
 		String[] semanas = {
+				"",
 			    "Semana 1",
 			    "Semana 2",
 			    "Semana 3",
@@ -220,12 +359,15 @@ public class VentanaEstadisticas extends JFrame {
 		JLabel horasSemana = new JLabel("");
 
 		horasSemana.setFont(new Font("Arial", Font.BOLD, 20));
+		horasSemana.setForeground(Colores.DORADO.getColor());
 
 		boxSemanas.addActionListener(e -> {
 
 		    String seleccion = (String) boxSemanas.getSelectedItem();
 
-		    if (seleccion.equals("Semana 1")) {
+		    if (seleccion.equals("")) {
+		    	horasSemana.setText("");
+		    } else if (seleccion.equals("Semana 1")) {
 		        horasSemana.setText("3 horas y 45 minutos");
 		    } else if (seleccion.equals("Semana 2")) {
 		        horasSemana.setText("3 horas y 50 minutos");
@@ -236,29 +378,52 @@ public class VentanaEstadisticas extends JFrame {
 		    }
 		});
 		
+		horasSemana.setFont(new Font("Arial", Font.BOLD, 25));
+		
 		panelSemanas.add(boxSemanas);
 		panelSemanas.add(horasSemana);
 		
-		//4
+		//4 Media por entrena
 		JPanel panelMedia = new JPanel();
-		panelMedia.setBorder(BorderFactory.createTitledBorder("Media por entrenamiento"));
 		panelMedia.setLayout(new GridLayout(1,2,5,5));
+		panelMedia.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblMediaEntrena = new JLabel("Media por entrenamiento");
+		TitledBorder bordeMediaEntrena = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblMediaEntrena.getText());
+		bordeMediaEntrena.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelMedia.setBorder(bordeMediaEntrena);
 		
 		JLabel media = new JLabel("1 hora y 20 minutos");
 		media.setFont(new Font("Arial", Font.BOLD, 25));
+		media.setForeground(Colores.DORADO.getColor());
 		
 		JLabel texto = new JLabel("Tiempo medio por entrenamiento");
 		texto.setHorizontalAlignment(SwingConstants.LEFT);
 		texto.setVerticalAlignment(SwingConstants.CENTER);
+		texto.setForeground(Colores.BLANCO_CALIDO.getColor());
 
 		panelMedia.add(texto);
 		panelMedia.add(media);
 		
-		//5
+		//5 Media descanso
 		JPanel panelDescanso = new JPanel();
-		panelDescanso.setBorder(BorderFactory.createTitledBorder("Media de descanso"));
-		JLabel descanso = new JLabel("2 minutos y 40 segundos");
+		panelDescanso.setLayout(new GridLayout(1,2,5,5));
+		panelDescanso.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblMediaDescanso = new JLabel("Media de descanso");
+		TitledBorder bordeMediaDescanso = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblMediaDescanso.getText());
+		bordeMediaDescanso.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelDescanso.setBorder(bordeMediaDescanso);
+		
+		JLabel descanso = new JLabel("2 minutos y 40 seg");
 		descanso.setFont(new Font("Arial", Font.BOLD, 25));
+		JLabel descs = new JLabel("Media de los descansos ");
+		descs.setHorizontalAlignment(SwingConstants.LEFT);
+		descs.setVerticalAlignment(SwingConstants.CENTER);
+		descanso.setForeground(Colores.DORADO.getColor());
+		descs.setForeground(Colores.BLANCO_CALIDO.getColor());
+		
+		panelDescanso.add(descs);
 		panelDescanso.add(descanso);
 		
 		//
@@ -271,7 +436,7 @@ public class VentanaEstadisticas extends JFrame {
 		// SCROLLPANE PRINCIPAL
 
 		JScrollPane scroll = new JScrollPane(panel);
-
+		
 		scroll.setVerticalScrollBarPolicy(
 		    JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED
 		);
@@ -283,35 +448,54 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(scroll, BorderLayout.CENTER);
 	}
 	
+///Series y reps
 	private void SeriesReps() {
 		JPanel panel = new JPanel();
 		panel.setLayout(new GridLayout(3, 1));
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
 
 		//1
 		JLabel titulo = new JLabel("SERIES Y REPETICIONES");
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
-		titulo.setVerticalAlignment(SwingConstants.TOP);
+		titulo.setVerticalAlignment(SwingConstants.CENTER);
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		
 		//2
 		JPanel panelSeries = new JPanel();
 		panelSeries.setLayout(new GridLayout(1,2));
-		panelSeries.setBorder(BorderFactory.createTitledBorder("Series"));
+		panelSeries.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblSeries = new JLabel("Series");
+		TitledBorder bordeSeries = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblSeries.getText());
+		bordeSeries.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelSeries.setBorder(bordeSeries);
+		
 		JLabel series = new JLabel("Series realizadas: ");
 		series.setHorizontalAlignment(SwingConstants.LEFT);
+		series.setForeground(Colores.BLANCO_CALIDO.getColor());
 		JLabel cantSeries = new JLabel("45");
 		cantSeries.setFont(new Font("Arial", Font.BOLD, 25));
+		cantSeries.setForeground(Colores.DORADO.getColor());
 		panelSeries.add(series);
 		panelSeries.add(cantSeries);
 
 		//3
 		JPanel panelReps = new JPanel();
 		panelReps.setLayout(new GridLayout(1,2));
-		panelReps.setBorder(BorderFactory.createTitledBorder("Repeticiones"));
+		panelReps.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblReps = new JLabel("Repeticiones");
+		TitledBorder bordeReps = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblReps.getText());
+		bordeReps.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		panelReps.setBorder(bordeReps);
+		
 		JLabel reps = new JLabel("Repeticiones realizadas: ");
 		reps.setHorizontalAlignment(SwingConstants.LEFT);
+		reps.setForeground(Colores.BLANCO_CALIDO.getColor());
 		JLabel repsCant = new JLabel("320");
 		repsCant.setFont(new Font("Arial", Font.BOLD, 25));
+		repsCant.setForeground(Colores.DORADO.getColor());
 		panelReps.add(reps);
 		panelReps.add(repsCant);
 				 
@@ -322,15 +506,23 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(panel, BorderLayout.CENTER);
 	}
 	
+///Pesos
 	private void Pesos() {
 		JPanel panel = new JPanel();
 		panel.setLayout(new BorderLayout());
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
+		
 		JLabel titulo = new JLabel("PESOS");
+		titulo.setHorizontalAlignment(SwingConstants.CENTER);
+		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 		panel.add(titulo, BorderLayout.NORTH);
+		
 		
 		JPanel panelBox = new JPanel();
 		panelBox.setLayout(new BorderLayout());
+		panelBox.setBackground(Colores.NEGRO_CARBON.getColor());
 		panel.add(panelBox, BorderLayout.CENTER);
 
 		String[] partes = {
@@ -427,40 +619,65 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(panel);
 	}
 	
+///Records
 	private void Records() {
 		JPanel panel = new JPanel(new GridLayout(4, 1));
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
 
 		JLabel titulo = new JLabel("RÉCORDS PERSONALES");
 		titulo.setFont(new Font("Arial", Font.BOLD, 20));
-		titulo.setVerticalAlignment(SwingConstants.NORTH);
+		titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
+		titulo.setVerticalAlignment(SwingConstants.CENTER);
 		titulo.setHorizontalAlignment(SwingConstants.CENTER);
 		panel.add(titulo);
 		
+		//Press de banca
 		JPanel press = new JPanel();
-		press.setBorder(BorderFactory.createTitledBorder("Press de banca"));
+		press.setBackground(Colores.NEGRO_CARBON.getColor());
+		JLabel lblPress = new JLabel("Press de banca");
+		TitledBorder bordePress = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblPress.getText());
+		bordePress.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		press.setBorder(bordePress);
+		
 		press.setLayout(new GridLayout(1,1));
 		JLabel labelpress = new JLabel("80kg");
 		labelpress.setFont(new Font("Arial", Font.BOLD, 25));
+		labelpress.setForeground(Colores.DORADO.getColor());
 		labelpress.setHorizontalAlignment(SwingConstants.CENTER);
 		labelpress.setVerticalAlignment(SwingConstants.CENTER);
 		press.add(labelpress);
 		panel.add(press);
 		
+		//Peso muerto
 		JPanel pesomuerto = new JPanel();
-		pesomuerto.setBorder(BorderFactory.createTitledBorder("Peso muerto"));
+		pesomuerto.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblPM = new JLabel("Peso muerto");
+		TitledBorder bordePM = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblPM.getText());
+		bordePM.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		pesomuerto.setBorder(bordePM);
+		
 		pesomuerto.setLayout(new GridLayout(1,1));
 		JLabel labelpesomuerto = new JLabel("120kg");
 		labelpesomuerto.setFont(new Font("Arial", Font.BOLD, 25));
+		labelpesomuerto.setForeground(Colores.DORADO.getColor());
 		labelpesomuerto.setHorizontalAlignment(SwingConstants.CENTER);
 		labelpesomuerto.setVerticalAlignment(SwingConstants.CENTER);
 		pesomuerto.add(labelpesomuerto);
 		panel.add(pesomuerto);
 		
+		//Sentadilla
 		JPanel sentadilla = new JPanel();
-		sentadilla.setBorder(BorderFactory.createTitledBorder("Sentadilla"));
+		sentadilla.setBackground(Colores.NEGRO_CARBON.getColor());
+		
+		JLabel lblSentadilla = new JLabel("Sentadilla");
+		TitledBorder bordeSentadilla = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblSentadilla.getText());
+		bordeSentadilla.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		sentadilla.setBorder(bordeSentadilla);
 		sentadilla.setLayout(new GridLayout(1,1));
 		JLabel labelsentadilla = new JLabel("90kg");
 		labelsentadilla.setFont(new Font("Arial", Font.BOLD, 25));
+		labelsentadilla.setForeground(Colores.DORADO.getColor());
 		labelsentadilla.setHorizontalAlignment(SwingConstants.CENTER);
 		labelsentadilla.setVerticalAlignment(SwingConstants.CENTER);
 		sentadilla.add(labelsentadilla);
@@ -469,15 +686,18 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(panel, BorderLayout.CENTER);
 	}
 	
+///Progreso por músculo
 	private void ProgresoMusculo() {
 		JPanel panel = new JPanel();
+		panel.setBackground(Colores.NEGRO_CARBON.getColor());
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
 	    JLabel titulo = new JLabel("PROGRESO POR MÚSCULO");
 	    titulo.setFont(new Font("Arial", Font.BOLD, 20));
+	    titulo.setForeground(Colores.BLANCO_CALIDO.getColor());
 	    titulo.setAlignmentX(Component.CENTER_ALIGNMENT); //Esto lo he hecho con la IA
 	    titulo.setHorizontalAlignment(SwingConstants.CENTER);
-	    titulo.setVerticalAlignment(SwingConstants.NORTH);
+	    titulo.setVerticalAlignment(SwingConstants.CENTER);
 	    panel.add(titulo);
 	    
 	    JPanel panelDatos = new JPanel();
@@ -487,11 +707,19 @@ public class VentanaEstadisticas extends JFrame {
 	    //1,1
 	    JPanel datosPecho = new JPanel();
 	    datosPecho.setLayout(new GridLayout(1,2));
-	    datosPecho.setBorder(BorderFactory.createTitledBorder("Pecho"));
+	    datosPecho.setBackground(Colores.NEGRO_CARBON.getColor());
+	    
+	    JLabel lblPecho = new JLabel("Pecho");
+	    TitledBorder bordePecho = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblPecho.getText());
+		bordePecho.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		datosPecho.setBorder(bordePecho);
+		
 	    JLabel pesoPecho = new JLabel("+8kg");
 	    JLabel porPecho = new JLabel("+4,25%");
 	    pesoPecho.setFont(new Font("Arial", Font.BOLD, 25));
 	    porPecho.setFont(new Font("Arial", Font.BOLD, 25));
+	    pesoPecho.setForeground(Colores.DORADO.getColor());
+	    porPecho.setForeground(Colores.DORADO.getColor());
 	    pesoPecho.setHorizontalAlignment(SwingConstants.CENTER);
 	    pesoPecho.setVerticalAlignment(SwingConstants.CENTER);
 	    porPecho.setHorizontalAlignment(SwingConstants.CENTER);
@@ -503,11 +731,19 @@ public class VentanaEstadisticas extends JFrame {
 	    //1,2
 	    JPanel datosEspalda = new JPanel();
 	    datosEspalda.setLayout(new GridLayout(1,2));
-	    datosEspalda.setBorder(BorderFactory.createTitledBorder("Espalda"));
+	    datosEspalda.setBackground(Colores.NEGRO_CARBON.getColor());
+	    
+	    JLabel lblEspalda = new JLabel("Espalda");
+	    TitledBorder bordeEspalda = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblEspalda.getText());
+		bordeEspalda.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		datosEspalda.setBorder(bordeEspalda);
+		
 	    JLabel pesoEspalda = new JLabel("+10kg");
 	    JLabel porEspalda = new JLabel("+5,1%");
 	    pesoEspalda.setFont(new Font("Arial", Font.BOLD, 25));
 	    porEspalda.setFont(new Font("Arial", Font.BOLD, 25));
+	    pesoEspalda.setForeground(Colores.DORADO.getColor());
+	    porEspalda.setForeground(Colores.DORADO.getColor());
 	    pesoEspalda.setHorizontalAlignment(SwingConstants.CENTER);
 	    pesoEspalda.setVerticalAlignment(SwingConstants.CENTER);
 	    porEspalda.setHorizontalAlignment(SwingConstants.CENTER);
@@ -519,11 +755,19 @@ public class VentanaEstadisticas extends JFrame {
 	    //2,1
 	    JPanel datosPiernas = new JPanel();
 	    datosPiernas.setLayout(new GridLayout(1,2));
-	    datosPiernas.setBorder(BorderFactory.createTitledBorder("Piernas"));
+	    datosPiernas.setBackground(Colores.NEGRO_CARBON.getColor());
+	    
+	    JLabel lblPiernas = new JLabel("Piernas");
+	    TitledBorder bordePiernas = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblPiernas.getText());
+		bordePiernas.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		datosPiernas.setBorder(bordePiernas);
+		
 	    JLabel pesoPiernas = new JLabel("+15kg");
 	    JLabel porPiernas = new JLabel("+3,75%");
 	    pesoPiernas.setFont(new Font("Arial", Font.BOLD, 25));
 	    porPiernas.setFont(new Font("Arial", Font.BOLD, 25));
+	    pesoPiernas.setForeground(Colores.DORADO.getColor());
+	    porPiernas.setForeground(Colores.DORADO.getColor());
 	    pesoPiernas.setHorizontalAlignment(SwingConstants.CENTER);
 	    pesoPiernas.setVerticalAlignment(SwingConstants.CENTER);
 	    porPiernas.setHorizontalAlignment(SwingConstants.CENTER);
@@ -535,11 +779,19 @@ public class VentanaEstadisticas extends JFrame {
 	    //2,2
 	    JPanel datosBrazos = new JPanel();
 	    datosBrazos.setLayout(new GridLayout(1,2));
-	    datosBrazos.setBorder(BorderFactory.createTitledBorder("Brazos"));
+	    datosBrazos.setBackground(Colores.NEGRO_CARBON.getColor());
+	    
+	    JLabel lblBrazos = new JLabel("Brazos");
+	    TitledBorder bordeBrazos = BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Colores.DORADO.getColor(), 2), lblBrazos.getText());
+		bordeBrazos.setTitleColor(Colores.BLANCO_CALIDO.getColor());
+		datosBrazos.setBorder(bordeBrazos);
+		
 	    JLabel pesoBrazos = new JLabel("+4kg");
 	    JLabel porBrazos = new JLabel("+4,5%");
 	    pesoBrazos.setFont(new Font("Arial", Font.BOLD, 25));
 	    porBrazos.setFont(new Font("Arial", Font.BOLD, 25));
+	    pesoBrazos.setForeground(Colores.DORADO.getColor());
+	    porBrazos.setForeground(Colores.DORADO.getColor());
 	    pesoBrazos.setHorizontalAlignment(SwingConstants.CENTER);
 	    pesoBrazos.setVerticalAlignment(SwingConstants.CENTER);
 	    porBrazos.setHorizontalAlignment(SwingConstants.CENTER);
