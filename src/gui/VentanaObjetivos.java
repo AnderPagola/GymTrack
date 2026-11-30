@@ -64,6 +64,11 @@ public class VentanaObjetivos extends JFrame {
 
         btnAvisos = new JButton("Avisos");
         btnAvisos.setBackground(Color.RED);
+        btnAvisos.addActionListener(e->{
+        	VentanaAvisos avisos=new VentanaAvisos();
+        	this.dispose();
+        	avisos.setVisible(true);
+        });
 
         panelSuperior.add(lblTitulo, BorderLayout.CENTER);
         panelSuperior.add(btnAvisos, BorderLayout.EAST);
