@@ -1,9 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.BorderLayout;
-import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -15,6 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.BorderFactory;
 
 import domain.Colores;
 import domain.Recursos;
@@ -42,16 +40,24 @@ public class VentanaPrincipal extends JFrame {
 		panelPrincipal.setBackground(Colores.NEGRO_CARBON.getColor());
 		add(panelPrincipal, BorderLayout.CENTER);
 		
-		JPanel panelNorte = new JPanel();
+		// Crear el panel superior
+		JPanel panelNorte = new JPanel(new BorderLayout());
 		panelNorte.setBackground(Colores.NEGRO_CARBON.getColor());
-		panelNorte.setLayout(new GridLayout(1,1));
-		panelNorte.setPreferredSize(new Dimension(400,100));
+		panelNorte.setPreferredSize(new Dimension(400, 130));
+
+		// Crear el reloj
+		JLabel reloj = Recursos.crearReloj();
+		reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 20));
+
+		// Crear el título de GymTrack
 		JLabel texto = new JLabel("GymTrack");
-		panelNorte.add(texto);
 		texto.setHorizontalAlignment(SwingConstants.CENTER);
 		texto.setVerticalAlignment(SwingConstants.CENTER);
 		texto.setFont(new Font("Arial", Font.BOLD, 50));
 		texto.setForeground(Colores.BLANCO_CALIDO.getColor());
+
+		panelNorte.add(reloj, BorderLayout.NORTH);
+		panelNorte.add(texto, BorderLayout.CENTER);
 		add(panelNorte, BorderLayout.NORTH);
 				
 		//Botones
