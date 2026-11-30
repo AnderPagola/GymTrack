@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -23,6 +22,7 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.JLabel;
 
 import domain.Colores;
 import domain.Ejercicio;
@@ -192,12 +192,25 @@ public class Historial extends JFrame {
             }
         });
 
-        add(panelnorth, BorderLayout.NORTH);
+        // Crear el panel superior
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+        panelSuperior.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        // Crear el reloj digital
+        JLabel reloj = Recursos.crearReloj();
+        reloj.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 20));
+
+        // Añadir el reloj encima del calendario
+        panelSuperior.add(reloj, BorderLayout.NORTH);
+        panelSuperior.add(panelnorth, BorderLayout.CENTER);
+
+        // Organización de la ventana
+        add(panelSuperior, BorderLayout.NORTH);
         add(panelcentro, BorderLayout.CENTER);
         add(Recursos.crearPanelSur(this, "Historial"), BorderLayout.SOUTH);
+
         Recursos.configurarAtajoCerrar(this);
-        setVisible(true);
-        
+        setVisible(true);        
     }
 
     private void cargarEntrenamientos() {
