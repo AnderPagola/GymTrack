@@ -367,10 +367,6 @@ public class VentanaSeguimiento extends JFrame {
 	}
 
 
-    
-    
-    
-
     public static List<RegistroPeso> getRegistrosPeso() {
         return new ArrayList<>(registrosPeso);
     }
