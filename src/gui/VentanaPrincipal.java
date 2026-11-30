@@ -74,7 +74,7 @@ public class VentanaPrincipal extends JFrame {
 			v2.setVisible(true);
 		});
 		rutinas.addActionListener(e-> {
-			Rutina v2=new Rutina();
+			VentanaRutina v2=new VentanaRutina();
 			this.dispose();
 			v2.setVisible(true);
 		});
