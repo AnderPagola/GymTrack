@@ -11,6 +11,14 @@ import java.awt.GridLayout;
 import java.awt.RenderingHints;
 import java.awt.geom.Point2D;
 import java.time.LocalDate;
+// 1. Importaciones necesarias
+import javax.swing.*;
+
+import domain.Colores;
+import domain.Recursos;
+
+import java.awt.*;
+import java.awt.geom.*;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -55,6 +63,12 @@ public class VentanaProgreso extends JFrame {
         setSize(750, 600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
+        
+        ///Adri, este es color del fondo
+        JPanel panelTodo = new JPanel();
+        panelTodo.setLayout(new BorderLayout());
+        panelTodo.setBackground(Colores.NEGRO_CARBON.getColor());
+        add(panelTodo, BorderLayout.CENTER);
 
         JPanel panelPrincipal = new JPanel(new BorderLayout(10, 15));
         panelPrincipal.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
