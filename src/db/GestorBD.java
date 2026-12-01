@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
-
 import domain.*;
 
 public class GestorBD {
@@ -84,6 +83,9 @@ public class GestorBD {
                     + "fecha TEXT NOT NULL, "
                     + "peso REAL NOT NULL, "
                     + "grasa REAL NOT NULL)");
+            
+            
+            st.execute("CREATE TABLE IF NOT EXISTS migraciones (" + "nombre TEXT PRIMARY KEY)");
         }
     }
     // ==================================================
@@ -372,11 +374,113 @@ public class GestorBD {
                         rs.getDouble("peso"),
                         rs.getDouble("grasa"));
 
+                // Recuperar el identificador de SQLite
+                dato.setId(rs.getLong("id"));
+
                 datos.add(dato);
             }
         }
 
         return datos;
+    }
+    
+    // Añadir una nueva medición a la base de datos
+    public static void insertarRegistroPeso(RegistroPeso dato)
+            throws SQLException {
+
+        String sql = "INSERT INTO registros_peso "
+                + "(fecha, peso, grasa) VALUES (?, ?, ?)";
+
+        try (Connection con = conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            // Introducir los datos de la medición
+            ps.setString(1, dato.getFecha().toString());
+            ps.setDouble(2, dato.getPesoCorporal());
+            ps.setDouble(3, dato.getPorcentajeGrasa());
+
+            // Insertar la medición
+            ps.executeUpdate();
+
+            // Recuperar el identificador generado por SQLite
+            try (Statement st = con.createStatement();
+                 ResultSet rs = st.executeQuery(
+                         "SELECT last_insert_rowid()")) {
+
+                if (rs.next()) {
+                    dato.setId(rs.getLong(1));
+                }
+            }
+        }
+    }
+    
+    // Eliminar una medición mediante su identificador
+    public static void eliminarRegistroPeso(long id)
+            throws SQLException {
+
+        String sql = "DELETE FROM registros_peso WHERE id = ?";
+
+        try (Connection con = conectar();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            // Identificar la medición que queremos eliminar
+            ps.setLong(1, id);
+
+            // Ejecutar la eliminación
+            int filasEliminadas = ps.executeUpdate();
+
+            // Comprobar que la medición existía
+            if (filasEliminadas == 0) {
+                throw new SQLException(
+                    "No se ha encontrado la medición seleccionada."
+                );
+            }
+        }
+    }
+    
+    // Migrar las mediciones del CSV a SQLite una sola vez
+    public static void migrarRegistrosPeso(List<RegistroPeso> datos)
+            throws SQLException {
+
+        try (Connection con = conectar()) {
+
+            con.setAutoCommit(false);
+
+            try (PreparedStatement control = con.prepareStatement(
+                    "INSERT OR IGNORE INTO migraciones (nombre) VALUES (?)");
+
+                 PreparedStatement ps = con.prepareStatement(
+                    "INSERT INTO registros_peso (fecha, peso, grasa) "
+                    + "VALUES (?, ?, ?)")) {
+
+                control.setString(1, "mediciones_csv");
+
+                // Evitar que los datos se importen varias veces
+                if (control.executeUpdate() == 0) {
+                    con.commit();
+                    return;
+                }
+
+                // Guardar las mediciones antiguas en SQLite
+                for (RegistroPeso dato : datos) {
+
+                    ps.setString(1, dato.getFecha().toString());
+                    ps.setDouble(2, dato.getPesoCorporal());
+                    ps.setDouble(3, dato.getPorcentajeGrasa());
+
+                    ps.executeUpdate();
+                }
+
+                // Confirmar los cambios
+                con.commit();
+
+            } catch (SQLException | RuntimeException e) {
+
+                // Deshacer los cambios si ocurre algún error
+                con.rollback();
+                throw e;
+            }
+        }
     }
 
     // ==================================================

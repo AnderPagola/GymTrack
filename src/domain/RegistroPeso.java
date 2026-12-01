@@ -6,8 +6,19 @@ public class RegistroPeso {
     private LocalDate fecha;
     private double pesoCorporal;
     private double porcentajeGrasa;
+    private long id;
 
-    public RegistroPeso(LocalDate fecha, double pesoCorporal, double porcentajeGrasa) {
+    public long getId() {
+		return id;
+	}
+
+
+	public void setId(long id) {
+		this.id = id;
+	}
+
+
+	public RegistroPeso(LocalDate fecha, double pesoCorporal, double porcentajeGrasa) {
         this.fecha = fecha;
         this.pesoCorporal = pesoCorporal;
         this.porcentajeGrasa = porcentajeGrasa;

@@ -10,8 +10,9 @@ import java.util.List;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.nio.file.AtomicMoveNotSupportedException;
+import java.sql.SQLException;
+
+import db.GestorBD;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -33,7 +34,7 @@ import domain.RegistroPeso;
 public class VentanaSeguimiento extends JFrame {
     private static final long serialVersionUID = 1L;
     
- // Lista compartida de mediciones corporales
+    // Lista compartida de mediciones corporales
     private static final ArrayList<RegistroPeso> registrosPeso = new ArrayList<>();
     private static final Path ARCHIVO_PESO = Path.of(System.getProperty("user.home"), "GymTrack", "mediciones.csv");
     private static boolean datosCargados = false;
@@ -42,6 +43,8 @@ public class VentanaSeguimiento extends JFrame {
     private JTextField txtPorcentajeGrasa;
     private DefaultTableModel modeloPeso;
     private JTable tablaPeso;
+    
+    private final List<RegistroPeso> medicionesTabla = new ArrayList<>();
 
     public VentanaSeguimiento() {
         setTitle("GymTrack - Seguimiento del progreso");
@@ -202,214 +205,213 @@ public class VentanaSeguimiento extends JFrame {
     }
 
 
-	private void eliminarRegistroPeso() {
-	
-	    if (!datosCargados) {
-	        JOptionPane.showMessageDialog(this, "No se han cargado correctamente las mediciones.");
-	        return;
-	    }
-	
-	    // Obtener la fila seleccionada
-	    int filaSeleccionada = tablaPeso.getSelectedRow();
-	
-	    // Comprobar si hay una fila seleccionada
-	    if (filaSeleccionada == -1) {
-	
-	        JOptionPane.showMessageDialog(this, "Debes seleccionar una medición para eliminarla.");
-	        
-	        return;
-	    }
-	
-	    // Solicitar confirmación
-	    int confirmacion = JOptionPane.showConfirmDialog(
-	        this,
-	        "¿Estás seguro de que quieres eliminar esta medición?",
-	        "Eliminar medición",
-	        JOptionPane.YES_NO_OPTION,
-	        JOptionPane.WARNING_MESSAGE
-	    );
-	
-	    // Comprobar la confirmación
-	    if (confirmacion == JOptionPane.YES_OPTION) {
-	    	
-	        int indice = tablaPeso.convertRowIndexToModel(filaSeleccionada);
-	
-	        // Eliminar la medición de la lista
-	        RegistroPeso eliminado = registrosPeso.remove(indice);
-	
-	        try {
-	            guardarRegistrosPeso();
-	            
-	        } catch (IOException ex) {
-	            // Recuperar la medición si falla el guardado
-	            registrosPeso.add(indice, eliminado);
-	
-	            JOptionPane.showMessageDialog(this,
-	                "No se ha podido eliminar la medición.");
-	            return;
-	        }
-	        // Actualizar la tabla
-	        actualizarTablaPeso();
-	
-	        JOptionPane.showMessageDialog(this,
-	            "Medición eliminada correctamente.");
-	    }
-	}
+    private void eliminarRegistroPeso() {
+
+        if (!datosCargados) {
+            JOptionPane.showMessageDialog(this,
+                "No se han cargado correctamente las mediciones.");
+            return;
+        }
+
+        // Obtener la fila seleccionada
+        int filaSeleccionada = tablaPeso.getSelectedRow();
+
+        if (filaSeleccionada == -1) {
+            JOptionPane.showMessageDialog(this,
+                "Debes seleccionar una medición para eliminarla.");
+            return;
+        }
+
+        // Obtener la medición seleccionada
+        int indice = tablaPeso.convertRowIndexToModel(filaSeleccionada);
+
+        RegistroPeso eliminado = medicionesTabla.get(indice);
+
+        // Solicitar confirmación
+        int confirmacion = JOptionPane.showConfirmDialog(
+            this,
+            "¿Estás seguro de que quieres eliminar esta medición?",
+            "Eliminar medición",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (confirmacion != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+
+            // Eliminar la medición de la base de datos
+            GestorBD.eliminarRegistroPeso(eliminado.getId());
+
+            // Eliminar la medición de la lista
+            registrosPeso.removeIf(
+                rp -> rp.getId() == eliminado.getId()
+            );
+
+            // Actualizar la tabla
+            actualizarTablaPeso();
+
+            JOptionPane.showMessageDialog(this,
+                "Medición eliminada correctamente.");
+
+        } catch (SQLException ex) {
+
+            JOptionPane.showMessageDialog(this,
+                "No se ha podido eliminar la medición.\n"
+                + ex.getMessage(),
+                "Error de eliminación",
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
 
 
     private void agregarRegistroPeso() {
 
-    	if (!datosCargados) {
-    		JOptionPane.showMessageDialog(this,
-    				"No se pueden guardar mediciones porque los datos no se han cargado correctamente.");
-    		return;
-    	}
+        if (!datosCargados) {
+            JOptionPane.showMessageDialog(this,
+                "No se pueden guardar mediciones porque los datos no se han cargado correctamente.");
+            return;
+        }
 
-    	try {
-    		double peso = Double.parseDouble(txtPesoCorporal.getText().trim());
-    		double grasa = Double.parseDouble(txtPorcentajeGrasa.getText().trim());
+        try {
 
-    		//Validar los datos introducidos
-    		if (!Double.isFinite(peso) || !Double.isFinite(grasa) || peso <= 0 || grasa < 0 || grasa > 100) {
-    			JOptionPane.showMessageDialog(this, "Introduce valores válidos para peso y grasa.");
-    			return;
-    		}
-    		// Crear la nueva medición
-    		RegistroPeso nuevo = new RegistroPeso(LocalDate.now(), peso, grasa);
-    		registrosPeso.add(nuevo);
+            double peso = Double.parseDouble(txtPesoCorporal.getText().trim());
+            double grasa = Double.parseDouble(txtPorcentajeGrasa.getText().trim());
 
-    		try {
-    			guardarRegistrosPeso();	
-    		}
-    		catch (IOException ex) {
+            // Validar los datos introducidos
+            if (!Double.isFinite(peso) || !Double.isFinite(grasa)
+                    || peso <= 0 || grasa < 0 || grasa > 100) {
 
-    			// Deshacer la incorporación si no se ha podido guardar
-    			registrosPeso.remove(registrosPeso.size() - 1);
-    			JOptionPane.showMessageDialog(this, "No se ha podido guardar la medición.");
-    			return;
-    		}
-	        //Limpiar los campos
-	        txtPesoCorporal.setText("");
-	        txtPorcentajeGrasa.setText("");
-	
-	        //Actualizar la tabla
-	        actualizarTablaPeso();
-	        
-	    } catch (NumberFormatException ex) {
-	
-	        JOptionPane.showMessageDialog(this, "El peso y el porcentaje de grasa deben ser numéricos.");
-	    }
-	}
+                JOptionPane.showMessageDialog(this,
+                    "Introduce valores válidos para peso y grasa.");
+                return;
+            }
 
-    private void actualizarTablaPeso() {
+            // Crear la nueva medición
+            RegistroPeso nuevo = new RegistroPeso(LocalDate.now(), peso, grasa);
+
+            // Guardar la medición en la base de datos
+            GestorBD.insertarRegistroPeso(nuevo);
+
+            // Añadir la medición a la lista
+            registrosPeso.add(nuevo);
+
+            // Limpiar los campos
+            txtPesoCorporal.setText("");
+            txtPorcentajeGrasa.setText("");
+
+            // Actualizar la tabla
+            actualizarTablaPeso();
+
+        } catch (NumberFormatException ex) {
+
+            JOptionPane.showMessageDialog(this,
+                "El peso y el porcentaje de grasa deben ser numéricos.");
+
+        } catch (SQLException ex) {
+
+            JOptionPane.showMessageDialog(this,
+                "No se ha podido guardar la medición.\n" + ex.getMessage(),
+                "Error de guardado",
+                JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+     private void actualizarTablaPeso() {
+
+        // Limpiar la tabla y sus referencias
         modeloPeso.setRowCount(0);
+        medicionesTabla.clear();
+
+        // Recorrer las mediciones registradas
         for (RegistroPeso rp : registrosPeso) {
+
             modeloPeso.addRow(new Object[]{
                 rp.getFecha(),
                 rp.getPesoCorporal(),
                 rp.getPorcentajeGrasa()
             });
+
+            medicionesTabla.add(rp);
         }
     }
     
-	 private void guardarRegistrosPeso() throws IOException {
-	
-	     //Crear la carpeta GymTrack si no existe
-	     Files.createDirectories(ARCHIVO_PESO.getParent());
-	
-	     //Crear una lista con las líneas del archivo
-	     ArrayList<String> lineas = new ArrayList<>();
-	
-	     //Recorrer todas las mediciones registradas
-	     for (RegistroPeso rp : registrosPeso) {
-	    	 
-	         String linea = rp.getFecha() + ";"
-	             + rp.getPesoCorporal() + ";"
-	             + rp.getPorcentajeGrasa();
-	         lineas.add(linea);
-	     }
-	
-	     //Crear un archivo temporal
-	     Path temporal = Files.createTempFile(
-	         ARCHIVO_PESO.getParent(), "mediciones-", ".tmp"
-	     );
-	     try {
-	         //Escribir todas las mediciones
-	         Files.write(temporal, lineas);
-	
-	         //Sustituir el archivo anterior por el actualizado
-	         try {
-	             Files.move(
-	                 temporal,
-	                 ARCHIVO_PESO,
-	                 StandardCopyOption.REPLACE_EXISTING,
-	                 StandardCopyOption.ATOMIC_MOVE
-	             );
-	         } catch (AtomicMoveNotSupportedException ex) {
-	             Files.move(
-	                 temporal,
-	                 ARCHIVO_PESO,
-	                 StandardCopyOption.REPLACE_EXISTING
-	             );
-	         }
-	     } finally {
-	         //Eliminar el archivo temporal si sigue existiendo
-	         Files.deleteIfExists(temporal);
-	     }
-	 }
  
 
-	private void cargarRegistrosPeso() {
-	
-	  try {
-	      //Comprobar si existe el archivo
-	      if (Files.notExists(ARCHIVO_PESO)) {
-	          datosCargados = true;
-	          return;
-	      }
-	
-	      //Crear una lista temporal
-	      ArrayList<RegistroPeso> registrosCargados = new ArrayList<>();
-	
-	      //Leer todas las líneas del archivo
-	      for (String linea : Files.readAllLines(ARCHIVO_PESO)) {
-	
-	          // Ignora líneas vacías
-	          if (linea.isBlank()) {
-	        	  continue;
-	          }
-	
-	          //Separar los datos
-	          String[] datos = linea.split(";", -1);
-	
-	          if (datos.length != 3) {
-	              throw new IOException("Formato de medición incorrecto.");
-	          }
-	
-	          //Convertir los datos a sus tipos correspondientes
-	          LocalDate fecha = LocalDate.parse(datos[0]);
-	
-	          double peso = Double.parseDouble(datos[1]);
-	
-	          double grasa = Double.parseDouble(datos[2]);
-	
-	          //Crear el objeto RegistroPeso
-	          RegistroPeso registro = new RegistroPeso(fecha, peso, grasa);
-	          registrosCargados.add(registro);
-	      }
-	      
-	      //Actualizar la lista únicamente si la lectura ha sido correcta
-	      registrosPeso.clear();      
-	      registrosPeso.addAll(registrosCargados);
-	      datosCargados = true;
-	      
-	  	} catch (IOException | RuntimeException ex) {
-	      datosCargados = false;
-	      JOptionPane.showMessageDialog(this, "No se han podido cargar las mediciones.\n" + ex.getMessage(),
-	    	"Error de lectura", JOptionPane.ERROR_MESSAGE);
-	  	}
-	}
+     private void cargarRegistrosPeso() {
+
+    	    try {
+
+    	        // Importar las mediciones antiguas del CSV
+    	        migrarCSV();
+
+    	        // Recuperar las mediciones de la base de datos
+    	        List<RegistroPeso> registrosCargados =
+    	                GestorBD.cargarRegistrosPeso();
+
+    	        // Actualizar la lista de mediciones
+    	        registrosPeso.clear();
+    	        registrosPeso.addAll(registrosCargados);
+
+    	        datosCargados = true;
+
+    	    } catch (SQLException | IOException | RuntimeException ex) {
+
+    	        datosCargados = false;
+
+    	        JOptionPane.showMessageDialog(this,
+    	            "No se han podido cargar las mediciones.\n" + ex.getMessage(),
+    	            "Error de carga",
+    	            JOptionPane.ERROR_MESSAGE);
+    	    }
+    	}
+     
+     private void migrarCSV() throws IOException, SQLException {
+
+         // Comprobar si existe el archivo antiguo
+         if (Files.notExists(ARCHIVO_PESO)) {
+             return;
+         }
+
+         List<RegistroPeso> datosCSV = new ArrayList<>();
+
+         // Leer todas las mediciones antiguas
+         for (String linea : Files.readAllLines(ARCHIVO_PESO)) {
+
+             // Ignorar las líneas vacías
+             if (linea.isBlank()) {
+                 continue;
+             }
+
+             // Separar los datos de cada medición
+             String[] datos = linea.split(";", -1);
+
+             if (datos.length != 3) {
+                 throw new IOException("Formato de medición incorrecto.");
+             }
+
+             // Convertir los datos
+             LocalDate fecha = LocalDate.parse(datos[0]);
+             double peso = Double.parseDouble(datos[1]);
+             double grasa = Double.parseDouble(datos[2]);
+
+             // Validar las mediciones antiguas
+             if (!Double.isFinite(peso) || !Double.isFinite(grasa)
+                     || peso <= 0 || grasa < 0 || grasa > 100) {
+
+                 throw new IOException("Existe una medición incorrecta en el CSV.");
+             }
+
+             // Añadir la medición a la lista temporal
+             datosCSV.add(new RegistroPeso(fecha, peso, grasa));
+         }
+
+         // Importar las mediciones a SQLite una sola vez
+         GestorBD.migrarRegistrosPeso(datosCSV);
+     }
 
 
     public static List<RegistroPeso> getRegistrosPeso() {
