@@ -293,9 +293,24 @@ public class Historial extends JFrame {
                 lblDescanso.setAlignmentX(Component.LEFT_ALIGNMENT);
                 panelcentro.add(lblDescanso);
             } else {
-                for (Ejercicio ej : encontrado.getEjerciciosRealizados()) {
+            	for (Ejercicio ej : encontrado.getEjerciciosRealizados()) {
                     JCheckBox chkEjercicio = crearCheckBoxEstilizado(ej.getNombre(), ej.isCompletado());
-                    chkEjercicio.addActionListener(ev -> ej.setCompletado(chkEjercicio.isSelected()));
+                    chkEjercicio.addActionListener(ev -> {
+                        boolean nuevoEstado = chkEjercicio.isSelected();
+                        int respuesta = JOptionPane.showConfirmDialog(
+                            this,
+                            "¿Estás seguro de que quieres cambiar el estado de \"" + ej.getNombre() + "\"?",
+                            "Confirmar cambio",
+                            JOptionPane.OK_CANCEL_OPTION,
+                            JOptionPane.QUESTION_MESSAGE
+                        );
+
+                        if (respuesta == JOptionPane.OK_OPTION) {
+                            ej.setCompletado(nuevoEstado);
+                        } else {
+                            chkEjercicio.setSelected(!nuevoEstado);
+                        }
+                    });
                     panelcentro.add(chkEjercicio);
                     panelcentro.add(Box.createVerticalStrut(8));
                 }
@@ -306,7 +321,22 @@ public class Historial extends JFrame {
                 JCheckBox chkMarca = crearCheckBoxEstilizado("Mejor que último entrenamiento", sesionActual.isSuperoMarcaAnterior());
                 chkMarca.setFont(new Font("Arial", Font.BOLD, 16));
                 chkMarca.setForeground(Colores.DORADO.getColor());
-                chkMarca.addActionListener(ev -> sesionActual.setSuperoMarcaAnterior(chkMarca.isSelected()));
+                chkMarca.addActionListener(ev -> {
+                    boolean nuevoEstado = chkMarca.isSelected();
+                    int respuesta = JOptionPane.showConfirmDialog(
+                        this,
+                        "¿Estás seguro de que quieres cambiar el estado de la marca personal?",
+                        "Confirmar cambio",
+                        JOptionPane.OK_CANCEL_OPTION,
+                        JOptionPane.QUESTION_MESSAGE
+                    );
+
+                    if (respuesta == JOptionPane.OK_OPTION) {
+                        sesionActual.setSuperoMarcaAnterior(nuevoEstado);
+                    } else {
+                        chkMarca.setSelected(!nuevoEstado);
+                    }
+                });
                 panelcentro.add(chkMarca);
             }
         } else {
