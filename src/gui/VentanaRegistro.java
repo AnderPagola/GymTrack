@@ -29,7 +29,6 @@ import domain.Ejercicio;
 import domain.Entrenamiento;
 import domain.GrupoMuscular;
 import domain.Recursos;
-import jdk.jshell.spi.ExecutionControl.RunException;
 
 public class VentanaRegistro extends JFrame {
     private static final long serialVersionUID = 1L;
@@ -168,7 +167,7 @@ public class VentanaRegistro extends JFrame {
     		//Recuperar los entrenamientos de SQLite
     		entrenamientos = GestorBD.cargarEntrenamientos();
     		
-    		//Indicar los entrenamientos de SQLite
+    		// Indicar que los entrenamientos se han cargado correctamente
     		datosCargados = true;
     		
     		return true;
@@ -183,6 +182,11 @@ public class VentanaRegistro extends JFrame {
     }
 
     public static List<Entrenamiento> obtenerEntrenamientos() {
+
+        // Recuperar los datos guardados si todavía no se han cargado
+        cargarEntrenamientos();
+
+        // Devolver una copia de la lista de entrenamientos
         return new ArrayList<>(entrenamientos);
     }
 
