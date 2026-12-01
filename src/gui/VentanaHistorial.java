@@ -3,6 +3,12 @@ package gui;
 import java.awt.BorderLayout;
 import java.util.List;
 
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+
+
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -59,10 +65,32 @@ public class VentanaHistorial extends JFrame {
         };
 
         tablaEntrenamientos = new JTable(modeloTabla);
+        // Permitir seleccionar únicamente una fila
+        tablaEntrenamientos.setSelectionMode(
+            ListSelectionModel.SINGLE_SELECTION
+        );
         JScrollPane desplazamiento = new JScrollPane(tablaEntrenamientos);
+        
         panelPrincipal.add(desplazamiento, BorderLayout.CENTER);
 
-        cargarEntrenamientos();
+	     // Crear el panel inferior para el botón
+	     JPanel panelBotones = new JPanel(new FlowLayout());
+	     panelBotones.setBackground(Colores.NEGRO_CARBON.getColor());
+	
+	     // Crear el botón para eliminar el ejercicio seleccionado
+	     JButton botonEliminar = new JButton("Eliminar ejercicio");
+
+	     // Ejecutar el método de eliminación al pulsar el botón
+	     botonEliminar.addActionListener(e -> eliminarEjercicio());	
+	     // Añadir el botón al panel inferior
+	     panelBotones.add(botonEliminar);
+	
+	     // Añadir el panel a la ventana
+	     panelPrincipal.add(panelBotones, BorderLayout.SOUTH);
+	
+	     // Cargar los entrenamientos registrados
+	     cargarEntrenamientos();
+        
 
         add(panelPrincipal);
         EstiloProgreso.aplicar(getContentPane());
@@ -71,7 +99,16 @@ public class VentanaHistorial extends JFrame {
         Recursos.configurarAtajoCerrar(this);
     }
 
-    private void cargarEntrenamientos() {
+    private Object eliminarEjercicio() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	private void cargarEntrenamientos() {
+        // Limpiar la tabla antes de actualizarla
+        modeloTabla.setRowCount(0);
+
+        // Recuperar los entrenamientos registrados
         List<Entrenamiento> lista = VentanaRegistro.obtenerEntrenamientos();
 
         for (Entrenamiento entrenamiento : lista) {
