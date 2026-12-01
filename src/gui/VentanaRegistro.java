@@ -22,7 +22,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
-import javax.swing.plaf.ColorUIResource;
 
 import domain.Colores;
 import domain.Ejercicio;
@@ -122,6 +121,12 @@ public class VentanaRegistro extends JFrame {
     }
 
     private void guardarEntrenamiento() {
+
+        // Cargar los entrenamientos anteriores antes de guardar
+        if (!cargarEntrenamientos()) {
+            return;
+        }
+
         try {
             String nombreEjercicio = campoEjercicio.getText().trim();
             GrupoMuscular grupo = (GrupoMuscular) comboGrupo.getSelectedItem();
@@ -130,8 +135,9 @@ public class VentanaRegistro extends JFrame {
             int repeticiones = Integer.parseInt(campoRepes.getText());
             LocalDate fecha = LocalDate.parse(campoFecha.getText());
 
-            if (nombreEjercicio.isEmpty() || peso < 0 || series <= 0 || repeticiones <= 0) {
-                JOptionPane.showMessageDialog(this, "Comprueba que todos los campos sean correctos.");
+            if (nombreEjercicio.isEmpty() || grupo == null
+                || !Double.isFinite(peso) || peso < 0 || series <= 0 || repeticiones <= 0) {
+            	JOptionPane.showMessageDialog(this, "Comprueba que todos los campos sean correctos.");
                 return;
             }
 
@@ -142,9 +148,37 @@ public class VentanaRegistro extends JFrame {
             Entrenamiento nuevoEntrenamiento = new Entrenamiento(fecha, nombreEjercicio, grupo, 60, true);
             nuevoEntrenamiento.agregarEjercicio(nuevoEjercicio);
 
+            // Añadir el nuevo entrenamiento a la lista
             entrenamientos.add(nuevoEntrenamiento);
 
+            try {
+
+                // Guardar los entrenamientos en la base de datos
+                GestorBD.guardarEntrenamientos(entrenamientos);
+
+            } catch (SQLException | RuntimeException e) {
+
+                // Deshacer la incorporación si falla el guardado
+                entrenamientos.remove(entrenamientos.size() - 1);
+
+                // Obligar a recuperar los datos antes del siguiente intento
+                datosCargados = false;
+
+                // Informar del error
+                JOptionPane.showMessageDialog(
+                    this,
+                    "No se ha podido guardar el entrenamiento.\n"
+                        + e.getMessage(),
+                    "Error de guardado",
+                    JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
+
+            // Confirmar que el entrenamiento se ha guardado correctamente
             JOptionPane.showMessageDialog(this, "Entrenamiento registrado correctamente");
+            
             campoEjercicio.setText("");
             campoPeso.setText("");
             campoSeries.setText("");
