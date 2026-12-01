@@ -214,6 +214,62 @@ public class VentanaRegistro extends JFrame {
     	
     	
     }
+    
+    public static boolean eliminarEjercicio(Entrenamiento entrenamiento, Ejercicio ejercicio) {
+    	
+    	//Comprobamos que los datos se han cargado
+    	if(!cargarEntrenamientos()) {
+    		return false;
+    	}
+    	
+    	//Buscamos la posicion del entrenamiento
+    	int indiceEntrenamiento = entrenamientos.indexOf(entrenamiento);
+    	
+    	//Buscamos la posicion del ejercicio
+    	int indiceEjercicio = entrenamiento.getEjerciciosRealizados().indexOf(ejercicio);
+    	
+    	//Comprobamos que ambos existen
+    	if(indiceEntrenamiento == -1 || indiceEjercicio == -1) {
+    		JOptionPane.showMessageDialog(null, "El ejercicio seleccionado ya no esta disponible.");
+    		return false;
+    	}
+    	
+    	//Eliminamos el ejercicio seleccionado
+    	entrenamiento.getEjerciciosRealizados().remove(indiceEjercicio);
+    	
+    	//Coomprobar si el entrenamiento se ha quedado vacio
+    	boolean entrenamientoVacio = entrenamiento.getEjerciciosRealizados().isEmpty();
+    	
+    	//En caso de no quedar ejercicios, eliminamos tambien el entrenamiento
+    	if(entrenamientoVacio) {
+    		entrenamientos.remove(indiceEntrenamiento);
+    	}
+    	
+    	try {
+    		//Guardamos los cambios
+    		GestorBD.guardarEntrenamientos(entrenamientos);
+    		return true;
+    	}catch(SQLException | RuntimeException e) {
+    		
+    		//Recuperamos el entrenamiento si se habia eliminado
+    		if(entrenamientoVacio) {
+    			entrenamientos.add(indiceEntrenamiento, entrenamiento);
+    		}
+    		
+    		//Recuperar el ejercicio eliminado
+    		entrenamiento.getEjerciciosRealizados().add(indiceEjercicio, ejercicio);
+    		datosCargados = false;
+    		
+    		JOptionPane.showMessageDialog(null, "No se ha podido eliminar el ejercicio.\n"
+    				+ e.getMessage(), "Error de eliminacion", JOptionPane.ERROR_MESSAGE);
+    		return false;
+    		
+    	}
+    	
+    	
+    	
+    }
+    
 
     public static List<Entrenamiento> obtenerEntrenamientos() {
 

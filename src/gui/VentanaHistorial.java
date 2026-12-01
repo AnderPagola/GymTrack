@@ -7,7 +7,7 @@ import java.awt.FlowLayout;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
-
+import java.util.ArrayList;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -28,6 +28,9 @@ public class VentanaHistorial extends JFrame {
 
     private JTable tablaEntrenamientos;
     private DefaultTableModel modeloTabla;
+    // Relacionar cada fila con su entrenamiento y ejercicio
+    private final List<Entrenamiento> entrenamientosTabla = new ArrayList<>();
+    private final List<Ejercicio> ejerciciosTabla = new ArrayList<>();
 
     public VentanaHistorial() {
         setTitle("GymTrack - Historial de entrenamientos");
@@ -99,20 +102,59 @@ public class VentanaHistorial extends JFrame {
         Recursos.configurarAtajoCerrar(this);
     }
 
-    private Object eliminarEjercicio() {
+    private void eliminarEjercicio() {
 		// TODO Auto-generated method stub
-		return null;
+    	
+    	//Obtener la fila seleccionada
+    	int fila = tablaEntrenamientos.getSelectedRow();
+    	
+    	//Comprobamos si se ha seleccionado algun ejercicio
+    	if(fila == -1) {
+    		JOptionPane.showMessageDialog(this, 
+    				"Selecciona el ejercicio que deseas eliminar");
+    		return;
+    	}
+    	
+    	//Obtener el índice real de la fila
+    	fila = tablaEntrenamientos.convertRowIndexToModel(fila);
+    	
+    	//recuperamos el entrenamiento y ejercicio seleccionados
+    	Entrenamiento entrenamiento = entrenamientosTabla.get(fila);
+    	Ejercicio ejercicio = ejerciciosTabla.get(fila);
+    	
+    	//Solicitar confirmacion antes de eliminar
+    	int confirmacion = JOptionPane.showConfirmDialog(this, 
+    			"¿Seguro que deseas eliminar " + ejercicio.getNombre() + "?",
+    			"Confirmar eliminacion", JOptionPane.YES_NO_OPTION, 
+    			JOptionPane.WARNING_MESSAGE);
+    	if(confirmacion != JOptionPane.YES_OPTION) {
+    		return;
+    	}
+    	
+    	//Eliminar el ejercicio y guardar los cambios
+    	if(VentanaRegistro.eliminarEjercicio(entrenamiento, ejercicio)) {
+    		
+    		//actualizar la tabla
+    		cargarEntrenamientos();
+    		JOptionPane.showMessageDialog(this, "Ejercicio eliminado correctamente");
+    		
+    	}
+    	
 	}
 
-	private void cargarEntrenamientos() {
-        // Limpiar la tabla antes de actualizarla
+    private void cargarEntrenamientos() {
+
+        // Limpiar la tabla y las listas auxiliares
         modeloTabla.setRowCount(0);
+        entrenamientosTabla.clear();
+        ejerciciosTabla.clear();
 
         // Recuperar los entrenamientos registrados
         List<Entrenamiento> lista = VentanaRegistro.obtenerEntrenamientos();
 
         for (Entrenamiento entrenamiento : lista) {
             for (Ejercicio ejercicio : entrenamiento.getEjerciciosRealizados()) {
+
                 Object[] fila = {
                     ejercicio.getNombre(),
                     ejercicio.getGrupoMuscular(),
@@ -121,7 +163,12 @@ public class VentanaHistorial extends JFrame {
                     ejercicio.getRepeticiones(),
                     entrenamiento.getFecha()
                 };
+
                 modeloTabla.addRow(fila);
+
+                // Asociamos cada fila con sus objetos originales
+                entrenamientosTabla.add(entrenamiento);
+                ejerciciosTabla.add(ejercicio);
             }
         }
     }
