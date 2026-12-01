@@ -7,6 +7,10 @@ import java.awt.Label;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.SQLException;
+
+import db.GestorBD;
+
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -25,6 +29,7 @@ import domain.Ejercicio;
 import domain.Entrenamiento;
 import domain.GrupoMuscular;
 import domain.Recursos;
+import jdk.jshell.spi.ExecutionControl.RunException;
 
 public class VentanaRegistro extends JFrame {
     private static final long serialVersionUID = 1L;
@@ -38,6 +43,9 @@ public class VentanaRegistro extends JFrame {
 
     // Lista que almacena los entrenamientos usando el modelo de domain
     private static List<Entrenamiento> entrenamientos = new ArrayList<>();
+
+    // Controlar si los datos se han cargado correctamente
+    private static boolean datosCargados = false;    
 
     public VentanaRegistro() {
         setTitle("GymTrack - Registrar entrenamiento");
@@ -149,6 +157,29 @@ public class VentanaRegistro extends JFrame {
         } catch (java.time.format.DateTimeParseException e) {
             JOptionPane.showMessageDialog(this, "La fecha debe tener el formato AAAA-MM-DD y no pasarse de sus límites.");
         }
+    }
+    
+    private static boolean cargarEntrenamientos() {
+    	//Evitar cargar los datos varias veces
+    	if(datosCargados) {
+    		return true;
+    	}
+    	try {
+    		//Recuperar los entrenamientos de SQLite
+    		entrenamientos = GestorBD.cargarEntrenamientos();
+    		
+    		//Indicar los entrenamientos de SQLite
+    		datosCargados = true;
+    		
+    		return true;
+    	} catch(SQLException | RuntimeException e) {
+    		datosCargados = false;
+    		JOptionPane.showMessageDialog(null, "No se han podido cargar los entrenamientos.\n" 
+    				+ e.getMessage(), "Error de carga", JOptionPane.ERROR_MESSAGE);
+    		return false;
+    	}
+    	
+    	
     }
 
     public static List<Entrenamiento> obtenerEntrenamientos() {
