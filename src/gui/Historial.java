@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -9,7 +10,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -36,7 +40,7 @@ public class Historial extends JFrame {
     private int diaI = 8;
     private JTable tablaCalendario;
     private DefaultTableModel modeloTabla;
-    private JTextArea trabajoDia = new JTextArea();
+    private JPanel panelcentro;
     private List<Entrenamiento> listaEntrenamientos = new ArrayList<>();
 
     public Historial() {
@@ -166,15 +170,11 @@ public class Historial extends JFrame {
         panelsur2.add(botondespues);
         panelnorth.add(panelsur2, BorderLayout.SOUTH);
 
-        JPanel panelcentro = new JPanel(new BorderLayout());
+        panelcentro = new JPanel();
+        panelcentro.setLayout(new BoxLayout(panelcentro, BoxLayout.Y_AXIS));
         panelcentro.setBackground(Colores.GRIS_OSCURO.getColor());
         panelcentro.setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
-
-        trabajoDia.setEditable(false);
-        trabajoDia.setFont(new Font("Arial", Font.PLAIN, 18));
-        trabajoDia.setBackground(Colores.GRIS_OSCURO.getColor());
-        trabajoDia.setForeground(Colores.BLANCO_CALIDO.getColor());
-        panelcentro.add(trabajoDia, BorderLayout.NORTH);
+        
         tablaCalendario.setRowSelectionAllowed(true);
         tablaCalendario.setColumnSelectionAllowed(true);
         tablaCalendario.setCellSelectionEnabled(true);
@@ -264,7 +264,7 @@ public class Historial extends JFrame {
         int columna = tablaCalendario.getSelectedColumn();
         mostrarEntrenamiento(columna != -1 ? columna : 0);
     }
-
+    //Funcion ayudada con IA
     private void mostrarEntrenamiento(int columna) {
         int diaSeleccionado = diaI + columna;
         Entrenamiento encontrado = null;
@@ -276,11 +276,49 @@ public class Historial extends JFrame {
             }
         }
 
+        panelcentro.removeAll();
+
         if (encontrado != null) {
-            trabajoDia.setText(encontrado.generarResumen());
+            JLabel lblTitulo = new JLabel(encontrado.getTitulo());
+            lblTitulo.setFont(new Font("Arial", Font.BOLD, 22));
+            lblTitulo.setForeground(Colores.DORADO.getColor());
+            lblTitulo.setAlignmentX(Component.LEFT_ALIGNMENT);
+            panelcentro.add(lblTitulo);
+            panelcentro.add(Box.createVerticalStrut(15));
+
+            if (encontrado.getGrupo() == GrupoMuscular.DESCANSO || encontrado.getEjerciciosRealizados().isEmpty()) {
+                JLabel lblDescanso = new JLabel("Día de recuperación activa o descanso total.");
+                lblDescanso.setFont(new Font("Arial", Font.ITALIC, 16));
+                lblDescanso.setForeground(Colores.GRIS_PLATA.getColor());
+                lblDescanso.setAlignmentX(Component.LEFT_ALIGNMENT);
+                panelcentro.add(lblDescanso);
+            } else {
+                for (Ejercicio ej : encontrado.getEjerciciosRealizados()) {
+                    JCheckBox chkEjercicio = crearCheckBoxEstilizado(ej.getNombre(), ej.isCompletado());
+                    chkEjercicio.addActionListener(ev -> ej.setCompletado(chkEjercicio.isSelected()));
+                    panelcentro.add(chkEjercicio);
+                    panelcentro.add(Box.createVerticalStrut(8));
+                }
+
+                panelcentro.add(Box.createVerticalStrut(15));
+
+                final Entrenamiento sesionActual = encontrado;
+                JCheckBox chkMarca = crearCheckBoxEstilizado("Mejor que último entrenamiento", sesionActual.isSuperoMarcaAnterior());
+                chkMarca.setFont(new Font("Arial", Font.BOLD, 16));
+                chkMarca.setForeground(Colores.DORADO.getColor());
+                chkMarca.addActionListener(ev -> sesionActual.setSuperoMarcaAnterior(chkMarca.isSelected()));
+                panelcentro.add(chkMarca);
+            }
         } else {
-            trabajoDia.setText("Día " + diaSeleccionado + "\n\nSin entrenamiento registrado.");
+            JLabel lblSinDatos = new JLabel("Día " + diaSeleccionado + " - Sin entrenamiento registrado.");
+            lblSinDatos.setFont(new Font("Arial", Font.PLAIN, 18));
+            lblSinDatos.setForeground(Colores.GRIS_PLATA.getColor());
+            lblSinDatos.setAlignmentX(Component.LEFT_ALIGNMENT);
+            panelcentro.add(lblSinDatos);
         }
+
+        panelcentro.revalidate();
+        panelcentro.repaint();
     }
     private void estilizarBotonDorado(JButton boton) {
         boton.setBackground(Colores.DORADO.getColor());
@@ -288,5 +326,14 @@ public class Historial extends JFrame {
         boton.setFont(new Font("Arial", Font.BOLD, 13));
         boton.setFocusPainted(false);
         boton.setBorder(BorderFactory.createEmptyBorder(6, 10, 6, 10));
+    }
+    private JCheckBox crearCheckBoxEstilizado(String texto, boolean seleccionado) {
+        JCheckBox check = new JCheckBox(texto, seleccionado);
+        check.setFont(new Font("Arial", Font.PLAIN, 17));
+        check.setBackground(Colores.GRIS_OSCURO.getColor());
+        check.setForeground(Colores.BLANCO_CALIDO.getColor());
+        check.setFocusPainted(false);
+        check.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return check;
     }
 }
