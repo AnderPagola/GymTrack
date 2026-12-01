@@ -95,10 +95,12 @@ public class VentanaInicio extends JFrame {
                         "Debes rellenar todos los campos",
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
-        	}else {
+        	}else if (usuario.equals("1234")&& contra.equals("1234")){
         		VentanaPrincipal v2=new VentanaPrincipal();
     			this.dispose();
     			v2.setVisible(true);
+        	}else {
+        		JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos (usuario:1234,,contraseña:1234) ", "Error",JOptionPane.ERROR_MESSAGE);
         	}
         });
 
