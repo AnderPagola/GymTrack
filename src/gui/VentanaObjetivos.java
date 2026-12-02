@@ -89,10 +89,12 @@ public class VentanaObjetivos extends JFrame {
 
         panelFuerza.add(new JLabel("Valor objetivo:"));
         txtObjetivoFuerza = new JTextField();
+        txtObjetivoFuerza.setBackground(Colores.DORADO.getColor());
         panelFuerza.add(txtObjetivoFuerza);
 
         panelFuerza.add(new JLabel("Valor actual:"));
         txtActualFuerza = new JTextField();
+        txtActualFuerza.setBackground(Colores.DORADO.getColor());
         panelFuerza.add(txtActualFuerza);
 
         panelFuerza.add(new JLabel("Progreso:"));
@@ -106,6 +108,7 @@ public class VentanaObjetivos extends JFrame {
         panelFuerza.add(lblEstadoFuerza);
 
         btnActualizarFuerza = new JButton("Actualizar");
+        btnActualizarFuerza.setBackground(Colores.DORADO.getColor());
         panelFuerza.add(btnActualizarFuerza);
      
         
@@ -117,10 +120,12 @@ public class VentanaObjetivos extends JFrame {
 
         panelVolumen.add(new JLabel("Valor objetivo:"));
         txtObjetivoVolumen = new JTextField();
+        txtObjetivoVolumen.setBackground(Colores.DORADO.getColor());
         panelVolumen.add(txtObjetivoVolumen);
 
         panelVolumen.add(new JLabel("Valor actual:"));
         txtActualVolumen = new JTextField();
+        txtActualVolumen.setBackground(Colores.DORADO.getColor());
         panelVolumen.add(txtActualVolumen);
 
         panelVolumen.add(new JLabel("Progreso:"));
@@ -134,6 +139,8 @@ public class VentanaObjetivos extends JFrame {
         panelVolumen.add(lblEstadoVolumen);
 
         btnActualizarVolumen = new JButton("Actualizar");
+        btnActualizarVolumen.setBackground(Colores.DORADO.getColor());
+        btnActualizarVolumen.setBackground(Colores.DORADO.getColor());
         panelVolumen.add(btnActualizarVolumen);
 
         
@@ -145,10 +152,12 @@ public class VentanaObjetivos extends JFrame {
 
         panelPeso.add(new JLabel("Valor objetivo:"));
         txtObjetivoPeso = new JTextField();
+        txtObjetivoPeso.setBackground(Colores.DORADO.getColor());
         panelPeso.add(txtObjetivoPeso);
 
         panelPeso.add(new JLabel("Valor actual:"));
         txtActualPeso = new JTextField();
+        txtActualPeso.setBackground(Colores.DORADO.getColor());
         panelPeso.add(txtActualPeso);
 
         panelPeso.add(new JLabel("Progreso:"));
@@ -162,6 +171,7 @@ public class VentanaObjetivos extends JFrame {
         panelPeso.add(lblEstadoPeso);
 
         btnActualizarPeso = new JButton("Actualizar");
+        btnActualizarPeso.setBackground(Colores.DORADO.getColor());
         panelPeso.add(btnActualizarPeso);
 
         
