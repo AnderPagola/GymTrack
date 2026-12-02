@@ -78,6 +78,10 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(label, BorderLayout.NORTH);
 		panelGeneral.add(panelContenido, BorderLayout.CENTER);
 		
+		ImageIcon icono = new ImageIcon("resources/icono_portada.png");
+		JLabel lblIcono = new JLabel(icono);
+		panelContenido.add(lblIcono, BorderLayout.CENTER);
+		
 		String[] stats = {
 			"",
 			"Volumen de la semana",
