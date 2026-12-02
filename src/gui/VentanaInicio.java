@@ -4,6 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -55,12 +57,14 @@ public class VentanaInicio extends JFrame {
         labelUsuario.setForeground(Colores.BLANCO_CALIDO.getColor());
         panelFormulario.add(labelUsuario);
         txtUsuario = new JTextField();
+        txtUsuario.addKeyListener(keyAdapter);
         panelFormulario.add(txtUsuario);
 
         JLabel labelContraseña = new JLabel("Contraseña:");
         labelContraseña.setForeground(Colores.BLANCO_CALIDO.getColor());
         panelFormulario.add(labelContraseña);
         txtContrasena = new JPasswordField();
+        txtContrasena.addKeyListener(keyAdapter);
         panelFormulario.add(txtContrasena);
 
         // Botón
@@ -107,4 +111,13 @@ public class VentanaInicio extends JFrame {
         setVisible(true);
         Recursos.configurarAtajoCerrar(this);
     }
+    
+    KeyAdapter keyAdapter = new KeyAdapter() {
+        @Override
+        public void keyPressed(KeyEvent e) {
+            if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                btnIniciarSesion.doClick();
+            }
+        }
+    };
 }
