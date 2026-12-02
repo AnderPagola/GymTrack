@@ -5,6 +5,8 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -293,22 +295,25 @@ public class Historial extends JFrame {
                 lblDescanso.setAlignmentX(Component.LEFT_ALIGNMENT);
                 panelcentro.add(lblDescanso);
             } else {
-            	for (Ejercicio ej : encontrado.getEjerciciosRealizados()) {
+                for (Ejercicio ej : encontrado.getEjerciciosRealizados()) {
                     JCheckBox chkEjercicio = crearCheckBoxEstilizado(ej.getNombre(), ej.isCompletado());
-                    chkEjercicio.addActionListener(ev -> {
-                        boolean nuevoEstado = chkEjercicio.isSelected();
-                        int respuesta = JOptionPane.showConfirmDialog(
-                            this,
-                            "¿Estás seguro de que quieres cambiar el estado de \"" + ej.getNombre() + "\"?",
-                            "Confirmar cambio",
-                            JOptionPane.OK_CANCEL_OPTION,
-                            JOptionPane.QUESTION_MESSAGE
-                        );
+                    chkEjercicio.addMouseListener(new MouseAdapter() {
+                        @Override
+                        public void mouseReleased(MouseEvent e) {
+                            boolean nuevoEstado = chkEjercicio.isSelected();
+                            int respuesta = JOptionPane.showConfirmDialog(
+                                Historial.this,
+                                "¿Estás seguro de que quieres cambiar el estado de \"" + ej.getNombre() + "\"?",
+                                "Confirmar cambio",
+                                JOptionPane.OK_CANCEL_OPTION,
+                                JOptionPane.QUESTION_MESSAGE
+                            );
 
-                        if (respuesta == JOptionPane.OK_OPTION) {
-                            ej.setCompletado(nuevoEstado);
-                        } else {
-                            chkEjercicio.setSelected(!nuevoEstado);
+                            if (respuesta == JOptionPane.OK_OPTION) {
+                                ej.setCompletado(nuevoEstado);
+                            } else {
+                                chkEjercicio.setSelected(!nuevoEstado);
+                            }
                         }
                     });
                     panelcentro.add(chkEjercicio);
@@ -319,26 +324,30 @@ public class Historial extends JFrame {
 
                 final Entrenamiento sesionActual = encontrado;
                 JCheckBox chkMarca = crearCheckBoxEstilizado("Mejor que último entrenamiento", sesionActual.isSuperoMarcaAnterior());
-                chkMarca.setFont(new Font("Arial", Font.BOLD, 16));
-                chkMarca.setForeground(Colores.DORADO.getColor());
-                chkMarca.addActionListener(ev -> {
-                    boolean nuevoEstado = chkMarca.isSelected();
-                    int respuesta = JOptionPane.showConfirmDialog(
-                        this,
-                        "¿Estás seguro de que quieres cambiar el estado de la marca personal?",
-                        "Confirmar cambio",
-                        JOptionPane.OK_CANCEL_OPTION,
-                        JOptionPane.QUESTION_MESSAGE
-                    );
+                    chkMarca.setFont(new Font("Arial", Font.BOLD, 16));
+                    chkMarca.setForeground(Colores.DORADO.getColor());
+                    chkMarca.addMouseListener(new MouseAdapter() {
+                        @Override
+                        public void mouseReleased(MouseEvent e) {
+                            boolean nuevoEstado = chkMarca.isSelected();
+                            int respuesta = JOptionPane.showConfirmDialog(
+                                Historial.this,
+                                "¿Estás seguro de que quieres cambiar el estado de la marca personal?",
+                                "Confirmar cambio",
+                                JOptionPane.OK_CANCEL_OPTION,
+                                JOptionPane.QUESTION_MESSAGE
+                            );
 
-                    if (respuesta == JOptionPane.OK_OPTION) {
-                        sesionActual.setSuperoMarcaAnterior(nuevoEstado);
-                    } else {
-                        chkMarca.setSelected(!nuevoEstado);
-                    }
-                });
-                panelcentro.add(chkMarca);
+                            if (respuesta == JOptionPane.OK_OPTION) {
+                                sesionActual.setSuperoMarcaAnterior(nuevoEstado);
+                            } else {
+                                chkMarca.setSelected(!nuevoEstado);
+                            }
+                        }
+                    });
+                    panelcentro.add(chkMarca);
             }
+            
         } else {
             JLabel lblSinDatos = new JLabel("Día " + diaSeleccionado + " - Sin entrenamiento registrado.");
             lblSinDatos.setFont(new Font("Arial", Font.PLAIN, 18));
