@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Image;
 
@@ -22,6 +23,8 @@ public class RuletaFotos extends JFrame {
 
     private JButton iniciar = new JButton("Iniciar");
     private JButton parar = new JButton("Parar");
+    private JLabel lblEjercicio;
+    private int ejercicioActual = 0;
 
     private boolean girando = false;
 
@@ -53,8 +56,13 @@ public class RuletaFotos extends JFrame {
 
         foto = new JLabel(fotos[0]);
         foto.setHorizontalAlignment(SwingConstants.CENTER);
+        
+        lblEjercicio = new JLabel("Pulsa Iniciar", SwingConstants.CENTER);
+        lblEjercicio.setForeground(Colores.DORADO.getColor());
+        lblEjercicio.setFont(new Font("Arial", Font.BOLD, 20));
 
         JPanel centro = new JPanel(new BorderLayout());
+        centro.add(lblEjercicio, BorderLayout.NORTH);
         centro.add(foto, BorderLayout.CENTER);
 
         JPanel controles = new JPanel();
@@ -99,23 +107,17 @@ public class RuletaFotos extends JFrame {
 
         iniciar.setEnabled(false);
         parar.setEnabled(true);
-
         girando = true;
 
         Thread hilo = new Thread(() -> {
-
             int i = 0;
-
             while (girando) {
-
-                foto.setIcon(fotos[i]);
-
+            	foto.setIcon(fotos[i]);
+            	ejercicioActual = i;
                 i++;
-
                 if (i == fotos.length) {
                     i = 0;
                 }
-
                 try {
                     Thread.sleep(200);
                 } catch (InterruptedException e) {
@@ -123,26 +125,28 @@ public class RuletaFotos extends JFrame {
                 }
             }
         });
-
         hilo.start();
     }
 
     private void stopGame() {
-
         girando = false;
-
         iniciar.setEnabled(true);
         parar.setEnabled(false);
+        String[] nombres = {
+        	    "Sentadilla",
+        	    "Peso muerto",
+        	    "Press banca",
+        	    "Dominadas"
+        	};
+
+        	lblEjercicio.setText("Te ha tocado: " + nombres[ejercicioActual]);
     }
     
     private ImageIcon cargarImagen(String ruta) {
-
         ImageIcon icono = new ImageIcon(ruta);
-
         Image imagen = icono.getImage().getScaledInstance(
                 250, 250,
                 Image.SCALE_SMOOTH);
-
         return new ImageIcon(imagen);
     }
 }
