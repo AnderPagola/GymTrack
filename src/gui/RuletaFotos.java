@@ -102,6 +102,7 @@ public class RuletaFotos extends JFrame {
         add(centro, BorderLayout.CENTER);
         add(sur, BorderLayout.SOUTH);
 
+        configurarTeclaEspacio();
        
     }
 
