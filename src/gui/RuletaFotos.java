@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import domain.Colores;
 import domain.Recursos;
 
 public class RuletaFotos extends JFrame {
@@ -38,6 +39,7 @@ public class RuletaFotos extends JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
+        getContentPane().setBackground(Colores.NEGRO_CARBON.getColor());
 
         foto = new JLabel(fotos[0]);
         foto.setHorizontalAlignment(SwingConstants.CENTER);
@@ -52,9 +54,13 @@ public class RuletaFotos extends JFrame {
         parar.setEnabled(false);
 
         iniciar.addActionListener(e -> startGame());
-
+        iniciar.setBackground(Colores.DORADO.getColor());
+        iniciar.setForeground(Colores.BLANCO_CALIDO.getColor());
+        
         parar.addActionListener(e -> stopGame());
-
+        parar.setBackground(Colores.DORADO.getColor());
+        parar.setForeground(Colores.BLANCO_CALIDO.getColor());
+        
         // MENÚ INFERIOR
         Recursos.crearPanelSur(this, "Ruleta");
 
@@ -63,6 +69,16 @@ public class RuletaFotos extends JFrame {
         sur.add(controles, BorderLayout.NORTH);
         sur.add(menu, BorderLayout.SOUTH);
 
+        
+        centro.setBackground(Colores.NEGRO_CARBON.getColor());
+        menu.setBackground(Colores.NEGRO_CARBON.getColor());
+        
+        controles.setBackground(Colores.NEGRO_CARBON.getColor());
+        sur.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        foto.setOpaque(true);
+        foto.setBackground(Colores.NEGRO_CARBON.getColor());
+        
         add(centro, BorderLayout.CENTER);
         add(sur, BorderLayout.SOUTH);
 
