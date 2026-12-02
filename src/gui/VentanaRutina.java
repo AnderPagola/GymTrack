@@ -6,12 +6,14 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.time.DayOfWeek;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.DefaultListModel;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -103,6 +105,8 @@ public class VentanaRutina extends JFrame {
         cabecera.setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
         JLabel titulo = new JLabel("Mis Rutinas");
+        titulo.setIcon(cargarIcono("resources/icono_mancuerna.png", 35, 35));
+        titulo.setIconTextGap(10);
         titulo.setFont(new Font("Arial", Font.BOLD, 25));
         titulo.setForeground(BLANCO);
 
@@ -144,6 +148,11 @@ public class VentanaRutina extends JFrame {
 
         JButton pierna = crearBotonRutina(rutinaPierna.getNombre().toUpperCase(), "Seleccionar rutina");
         JButton torso = crearBotonRutina(rutinaTorso.getNombre().toUpperCase(), "Seleccionar rutina");
+        pierna.setIcon(cargarIcono("resources/icono_pierna.png", 30, 30));
+        torso.setIcon(cargarIcono("resources/icono_torso.png", 30, 30));
+
+        pierna.setIconTextGap(15);
+        torso.setIconTextGap(15);
 
         pierna.addActionListener(e -> {
             rutinaSeleccionada = rutinaPierna;
@@ -168,7 +177,7 @@ public class VentanaRutina extends JFrame {
     }
 
     private JButton crearBotonRutina(String titulo, String texto) {
-        JButton boton = new JButton(titulo + " - " + texto);
+        JButton boton = new JButton(titulo);
         boton.setFont(new Font("Arial", Font.BOLD, 16));
         
         boton.setBackground(DORADO);
@@ -194,6 +203,8 @@ public class VentanaRutina extends JFrame {
         JLabel titulo = new JLabel("Ejercicios");
         titulo.setFont(new Font("Arial", Font.BOLD, 20));
         titulo.setForeground(BLANCO);
+        titulo.setIcon(cargarIcono("resources/icono_ejercicios.png", 25, 25));
+        titulo.setIconTextGap(10);
         panelEjercicios.add(titulo, BorderLayout.NORTH);
 
         modeloEjercicios = new DefaultListModel<>();
@@ -220,6 +231,13 @@ public class VentanaRutina extends JFrame {
         formatoBoton(anadir);
         formatoBoton(editar);
         formatoBoton(eliminar);
+        anadir.setIcon(cargarIcono("resources/icono_anadir.png", 18, 18));
+        editar.setIcon(cargarIcono("resources/icono_editar.png", 18, 18));
+        eliminar.setIcon(cargarIcono("resources/icono_eliminar.png", 18, 18));
+        
+        anadir.setIcon(cargarIcono("resources/icono_anadir.png", 18, 18));
+        editar.setIcon(cargarIcono("resources/icono_editar.png", 18, 18));
+        eliminar.setIcon(cargarIcono("resources/icono_eliminar.png", 18, 18));
 
         botones.add(anadir);
         botones.add(editar);
@@ -296,10 +314,14 @@ public class VentanaRutina extends JFrame {
 	
 	     JLabel descanso = (new JLabel("Descanso:"));
 	     descanso.setForeground(BLANCO);
+	     descanso.setIcon(cargarIcono("resources/icono_temporizador.png", 25, 25));
 	     
 	     formatoBoton(iniciar);
 	     formatoBoton(parar);
 	     formatoBoton(reiniciar);
+	     iniciar.setIcon(cargarIcono("resources/icono_playbutton.png", 18, 18));
+	     parar.setIcon(cargarIcono("resources/icono_pausebutton.png", 18, 18));
+	     reiniciar.setIcon(cargarIcono("resources/icono_resetarrow.png", 18, 18));
 	     
 	     panel.add(descanso);
 	     panel.add(lblTiempo);
@@ -412,12 +434,15 @@ public class VentanaRutina extends JFrame {
 
 	    if (hiloDescanso != null) {
 	        parar.setText("Pausar");
+	        parar.setIcon(cargarIcono("resources/icono_pausebutton.png", 18, 18));
 	    } else {
 	        parar.setText("Continuar");
+	        parar.setIcon(cargarIcono("resources/icono_playbutton.png", 18, 18));
 	    }
 
 	    if (!iniciado) {
 	        parar.setText("Pausar");
+	        parar.setIcon(cargarIcono("resources/icono_pausebutton.png", 18, 18));
 	    }
 	}
 	
@@ -430,4 +455,14 @@ public class VentanaRutina extends JFrame {
 	
 	    super.dispose();
 	  }
+	
+
+private ImageIcon cargarIcono(String ruta, int ancho, int alto) {
+    ImageIcon icono = new ImageIcon(ruta);
+    Image imagen = icono.getImage().getScaledInstance(
+            ancho, alto, Image.SCALE_SMOOTH);
+
+    return new ImageIcon(imagen);
 	}
+
+}
