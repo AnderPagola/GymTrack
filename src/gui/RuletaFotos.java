@@ -11,6 +11,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import domain.Recursos;
+
 public class RuletaFotos extends JFrame {
 
     private static final long serialVersionUID = 1L;
@@ -54,46 +56,10 @@ public class RuletaFotos extends JFrame {
         parar.addActionListener(e -> stopGame());
 
         // MENÚ INFERIOR
-        JPanel menu = new JPanel(new GridLayout(1, 5));
-
-        JButton progreso = new JButton("Progreso");
-        JButton rutinas = new JButton("Rutinas");
-        JButton historial = new JButton("Historial");
-        JButton estadisticas = new JButton("Stats");
-        JButton objetivos = new JButton("Objetivos");
-
-        menu.add(progreso);
-        menu.add(rutinas);
-        menu.add(historial);
-        menu.add(estadisticas);
-        menu.add(objetivos);
-
-        progreso.addActionListener(e -> {
-            dispose();
-            new VentanaSeguimiento();
-        });
-
-        rutinas.addActionListener(e -> {
-            dispose();
-            new VentanaRutina();
-        });
-
-        historial.addActionListener(e -> {
-            dispose();
-            new Historial();
-        });
-
-        estadisticas.addActionListener(e -> {
-            dispose();
-            new VentanaEstadisticas();
-        });
-
-        objetivos.addActionListener(e -> {
-            dispose();
-            new VentanaObjetivos();
-        });
+        Recursos.crearPanelSur(this, "Ruleta");
 
         JPanel sur = new JPanel(new BorderLayout());
+        JPanel menu = Recursos.crearPanelSur(this, "Ruleta");
         sur.add(controles, BorderLayout.NORTH);
         sur.add(menu, BorderLayout.SOUTH);
 
