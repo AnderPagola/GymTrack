@@ -91,22 +91,8 @@ public class VentanaAvisos extends JFrame {
 
         add(panelAvisos, BorderLayout.CENTER);
 
-        JPanel panelInferior = new JPanel();
-
-    
-        JButton btnProgreso = new JButton("Progreso");
-        JButton btnRutinas = new JButton("Mis rutinas");
-        JButton btnHistorial = new JButton("Historial");
-        JButton btnEstadisticas = new JButton("Estadísticas");
-        JButton btnObjetivo = new JButton("Objetivos");
-
-        panelInferior.add(btnProgreso);
-        panelInferior.add(btnRutinas);
-        panelInferior.add(btnHistorial);
-        panelInferior.add(btnEstadisticas);
-        panelInferior.add(btnObjetivo);
-
-        add(panelInferior, BorderLayout.SOUTH);
+        add(Recursos.crearPanelSur(this, ""), BorderLayout.SOUTH);
+       
 
         // CAMBIAR ESTADO
 
@@ -164,7 +150,6 @@ public class VentanaAvisos extends JFrame {
         getContentPane().setBackground(Color.BLACK);
 
         panelAvisos.setBackground(Color.BLACK);
-        panelInferior.setBackground(Color.BLACK);
 
         lblTitulo.setForeground(Color.WHITE);
 

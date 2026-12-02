@@ -2,7 +2,6 @@ package gui;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
-import java.awt.GridLayout;
 import java.awt.Image;
 
 import javax.swing.ImageIcon;
@@ -40,7 +39,7 @@ public class RuletaFotos extends JFrame {
         setTitle("Ruleta");
         setSize(400, 600);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(Colores.NEGRO_CARBON.getColor());
         
@@ -100,7 +99,7 @@ public class RuletaFotos extends JFrame {
         add(centro, BorderLayout.CENTER);
         add(sur, BorderLayout.SOUTH);
 
-        setVisible(true);
+       
     }
 
     private void startGame() {

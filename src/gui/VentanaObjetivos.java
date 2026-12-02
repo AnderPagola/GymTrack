@@ -64,11 +64,6 @@ public class VentanaObjetivos extends JFrame {
 
         btnAvisos = new JButton("Avisos");
         btnAvisos.setBackground(Color.RED);
-        btnAvisos.addActionListener(e->{
-        	VentanaAvisos avisos=new VentanaAvisos();
-        	this.dispose();
-        	avisos.setVisible(true);
-        });
 
         // Crear el reloj digital
         JLabel reloj = Recursos.crearReloj();
@@ -194,8 +189,10 @@ public class VentanaObjetivos extends JFrame {
         add(Recursos.crearPanelSur(this, "Objetivos"), BorderLayout.SOUTH);
 
         // LISTENERS
-        btnAvisos.addActionListener(e -> {
-            new VentanaAvisos();
+        btnAvisos.addActionListener(e->{
+        	VentanaAvisos avisos=new VentanaAvisos();
+        	this.dispose();
+        	avisos.setVisible(true);
         });
         
         btnActualizarFuerza.addActionListener(e -> {
