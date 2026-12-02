@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
 
@@ -17,6 +16,11 @@ import javax.swing.SwingConstants;
 
 import domain.Colores;
 import domain.Recursos;
+import db.GestorBD;
+import domain.Usuario;
+import java.sql.SQLException;
+import java.security.GeneralSecurityException;
+import java.util.Arrays;
 
 public class VentanaInicio extends JFrame {
 
@@ -82,29 +86,83 @@ public class VentanaInicio extends JFrame {
         // Organización de la ventana
         panelTodo.add(panelSuperior, BorderLayout.NORTH);
         panelTodo.add(panelFormulario, BorderLayout.CENTER);
-        panelTodo.add(btnIniciarSesion, BorderLayout.SOUTH);
         
-        btnIniciarSesion.addActionListener(e-> {
-        	
-        	String usuario = txtUsuario.getText();
-            String contra = String.valueOf(txtContrasena.getPassword());
+        // Crear el botón para volver a la bienvenida
+        JButton btnVolver = new JButton("Volver");
+        btnVolver.setBackground(Colores.DORADO.getColor());
 
-            if (usuario.trim().isEmpty() || contra.trim().isEmpty()) {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Debes rellenar todos los campos",
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE);
-        	}else if (usuario.equals("1234")&& contra.equals("1234")){
-        		VentanaPrincipal v2=new VentanaPrincipal();
-    			this.dispose();
-    			v2.setVisible(true);
-        	}else {
-        		JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos (usuario:1234,,contraseña:1234) ", "Error",JOptionPane.ERROR_MESSAGE);
-        	}
+        // Crear un panel para los dos botones
+        JPanel panelBotones = new JPanel(new GridLayout(1, 2, 10, 10));
+        panelBotones.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        panelBotones.add(btnVolver);
+        panelBotones.add(btnIniciarSesion);
+
+        panelTodo.add(panelBotones, BorderLayout.SOUTH);
+
+        // Volver a la ventana de bienvenida
+        btnVolver.addActionListener(e -> {
+            new VentanaBienvenida();
+            dispose();
         });
+        
+        
+     // Comprobar las credenciales al pulsar el botón
+        btnIniciarSesion.addActionListener(e -> iniciarSesion());
+
+        // Permitir iniciar sesión pulsando Enter
+        getRootPane().setDefaultButton(btnIniciarSesion);
 
         setVisible(true);
         Recursos.configurarAtajoCerrar(this);
     }
+    
+ // Comprobar las credenciales mediante la base de datos
+    private void iniciarSesion() {
+
+        String nombreUsuario = txtUsuario.getText().trim();
+        char[] contrasena = txtContrasena.getPassword();
+
+        try {
+
+            // Comprobar que los campos están rellenos
+            if (nombreUsuario.isEmpty() || contrasena.length == 0) {
+                JOptionPane.showMessageDialog(this,
+                        "Debes rellenar todos los campos.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Buscar y autenticar al usuario en SQLite
+            Usuario usuario = GestorBD.iniciarSesion(
+                    nombreUsuario, contrasena);
+            
+            // Comprobar si las credenciales son correctas
+            if (usuario != null) {
+                VentanaPrincipal ventana = new VentanaPrincipal();
+                ventana.setVisible(true);
+                dispose();
+
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Usuario o contraseña incorrectos.",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (SQLException | GeneralSecurityException ex) {
+            JOptionPane.showMessageDialog(this,
+                    "No se ha podido iniciar sesión.\n"
+                    + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+
+        } finally {
+            Arrays.fill(contrasena, '\0');
+            txtContrasena.setText("");
+        }
+    }
+    
+    
+    
+    
+    
 }

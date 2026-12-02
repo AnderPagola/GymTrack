@@ -88,12 +88,12 @@ public class GestorBD {
             
             st.execute("CREATE TABLE IF NOT EXISTS migraciones (" + "nombre TEXT PRIMARY KEY)");
             
-            //Creamos la tabla para almacenar las cuentas de los usuarios
-            st.execute("CREATE TABLA IF NOT EXISTS usuarios ("
-            		+"id INTEGER PRIMARY KEY AUTOINCREMENT, "
-            		+ "nombre_usuario TEXT NOT NULL UNIQUE, "
-            		+ "contraseña_hash NOT NULL, "
-            		+ "salt TEXT NOT NULL)");
+            // Crear la tabla para almacenar las cuentas de los usuarios
+            st.execute("CREATE TABLE IF NOT EXISTS usuarios ("
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + "nombre_usuario TEXT NOT NULL UNIQUE, "
+                    + "contrasena_hash TEXT NOT NULL, "
+                    + "salt TEXT NOT NULL)");
         }
         
     }
