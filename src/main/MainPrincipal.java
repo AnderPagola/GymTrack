@@ -5,7 +5,7 @@ import java.sql.SQLException;
 import javax.swing.SwingUtilities;
 
 import db.GestorBD;
-import gui.VentanaInicio;
+import gui.VentanaBienvenida;
 
 public class MainPrincipal {
 
@@ -18,6 +18,6 @@ public class MainPrincipal {
             return;
         }
 
-        SwingUtilities.invokeLater(() -> new VentanaInicio());
+        SwingUtilities.invokeLater(() -> new VentanaBienvenida());
     }
 }
