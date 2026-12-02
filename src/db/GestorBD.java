@@ -6,6 +6,7 @@ import java.time.DayOfWeek;
 import java.util.ArrayList;
 import java.util.List;
 import domain.*;
+import java.security.GeneralSecurityException;
 
 public class GestorBD {
 
@@ -94,7 +95,96 @@ public class GestorBD {
             		+ "contraseña_hash NOT NULL, "
             		+ "salt TEXT NOT NULL)");
         }
+        
     }
+    
+	 // ==================================================
+	 // USUARIOS
+	 // ==================================================
+	
+	 // Registrar una nueva cuenta en la base de datos
+	 public static boolean registrarUsuario(
+	         String nombreUsuario, char[] contrasena)
+	         throws SQLException, GeneralSecurityException {
+	
+	     nombreUsuario = nombreUsuario.trim();
+	
+	     // Comprobar que los datos son válidos
+	     if (nombreUsuario.isEmpty() || contrasena.length < 8) {
+	         throw new IllegalArgumentException(
+	                 "El usuario no puede estar vacío y la contraseña "
+	                 + "debe tener al menos 8 caracteres.");
+	     }
+	
+	     // Generar el salt y proteger la contraseña
+	     String salt = SeguridadContraseña.generarSalt();
+	
+	     String hash = SeguridadContraseña.generarHash(
+	             contrasena, salt);
+	
+	     // Insertar el usuario evitando nombres duplicados
+	     String sql = "INSERT INTO usuarios "
+	             + "(nombre_usuario, contrasena_hash, salt) "
+	             + "VALUES (?, ?, ?) "
+	             + "ON CONFLICT(nombre_usuario) DO NOTHING";
+	
+	     try (Connection con = conectar();
+	          PreparedStatement ps = con.prepareStatement(sql)) {
+	
+	         ps.setString(1, nombreUsuario);
+	         ps.setString(2, hash);
+	         ps.setString(3, salt);
+	
+	         // Devuelve true si se ha creado la cuenta
+	         return ps.executeUpdate() == 1;
+	     }
+	 }
+	 
+	// Comprobar las credenciales de un usuario
+	 public static Usuario iniciarSesion(
+	         String nombreUsuario, char[] contrasena)
+	         throws SQLException, GeneralSecurityException {
+
+	     // Buscar el usuario en la base de datos
+	     String sql = "SELECT id, nombre_usuario, "
+	             + "contrasena_hash, salt "
+	             + "FROM usuarios WHERE nombre_usuario = ?";
+
+	     try (Connection con = conectar();
+	          PreparedStatement ps = con.prepareStatement(sql)) {
+
+	         ps.setString(1, nombreUsuario.trim());
+
+	         try (ResultSet rs = ps.executeQuery()) {
+
+	             // Comprobar si existe el usuario
+	             if (rs.next()) {
+
+	                 String hash = rs.getString("contrasena_hash");
+	                 String salt = rs.getString("salt");
+
+	                 // Verificar la contraseña introducida
+	                 if (SeguridadContraseña.verificarContrasena(
+	                         contrasena, salt, hash)) {
+
+	                     // Devolver el usuario autenticado
+	                     return new Usuario(
+	                             rs.getLong("id"),
+	                             rs.getString("nombre_usuario"));
+	                 }
+	             }
+	         }
+	     }
+
+	     // Usuario inexistente o contraseña incorrecta
+	     return null;
+	 }
+    
+    
+    
+    
+    
+    
     // ==================================================
     // RUTINAS
     // ==================================================
