@@ -4,11 +4,14 @@ import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.Image;
 
+import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 
 import domain.Colores;
@@ -147,5 +150,26 @@ public class RuletaFotos extends JFrame {
                 250, 250,
                 Image.SCALE_SMOOTH);
         return new ImageIcon(imagen);
+    }
+    
+    private void configurarTeclaEspacio() {
+
+        getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+            .put(KeyStroke.getKeyStroke("SPACE"), "alternarRuleta");
+
+        getRootPane().getActionMap().put("alternarRuleta", new AbstractAction() {
+
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent e) {
+
+                if (girando) {
+                    stopGame();
+                } else {
+                    startGame();
+                }
+            }
+        });
     }
 }
