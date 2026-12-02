@@ -180,17 +180,7 @@ public class VentanaObjetivos extends JFrame {
 
         add(panelCentral, BorderLayout.CENTER);
 
-        // PANEL INFERIOR
-
-        JPanel panelInferior = new JPanel(new GridLayout(1,5));
-
-        JButton btnProgreso = new JButton("Progreso");
-        JButton btnRutinas = new JButton("Mis rutinas");
-        JButton btnHistorial = new JButton("Historial");
-        JButton btnEstadisticas = new JButton("Estadísticas");
-        JButton btnObjetivos = new JButton("Objetivos");
-        btnObjetivos.setEnabled(false);
-        
+       
 
         // COLOR DE FONDO 
         panelSuperior.setBackground(Color.BLACK);
@@ -199,13 +189,7 @@ public class VentanaObjetivos extends JFrame {
         panelVolumen.setBackground(Color.BLACK);
         panelPeso.setBackground(Color.BLACK);
         
-        panelInferior.add(btnProgreso);
-        panelInferior.add(btnRutinas);
-        panelInferior.add(btnHistorial);
-        panelInferior.add(btnEstadisticas);
-        panelInferior.add(btnObjetivos);
-
-        add(panelInferior, BorderLayout.SOUTH);
+        
 
         add(Recursos.crearPanelSur(this, "Objetivos"), BorderLayout.SOUTH);
 

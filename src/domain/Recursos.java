@@ -22,6 +22,7 @@ import javax.swing.event.AncestorEvent;
 import javax.swing.event.AncestorListener;
 
 import gui.Historial;
+import gui.RuletaFotos;
 import gui.VentanaRutina;
 import gui.VentanaEstadisticas;
 import gui.VentanaObjetivos;
@@ -30,7 +31,7 @@ import gui.VentanaSeguimiento;
 public class Recursos {
 
     public static JPanel crearPanelSur(JFrame ventanaActual, String pantallaActual) {
-        JPanel panelSur = new JPanel(new GridLayout(1, 5, 3, 0));
+        JPanel panelSur = new JPanel(new GridLayout(1, 6, 3, 0));
         panelSur.setBackground(Colores.NEGRO_CARBON.getColor());
 
         JButton btnProgreso = new JButton("Progreso");
@@ -38,6 +39,7 @@ public class Recursos {
         JButton btnHistorial = new JButton("Historial");
         JButton btnStats = new JButton("Estadísticas");
         JButton btnObjetivos = new JButton("Objetivos");
+        JButton btnruleta = new JButton("Ruleta");
 
         // Asignar los mismos iconos de VentanaPrincipal ajustados a la barra inferior
         estilizarBotonNavegacion(btnProgreso, "resources/icono_progreso.png", 20, 20);
@@ -45,6 +47,7 @@ public class Recursos {
         estilizarBotonNavegacion(btnHistorial, "resources/icono_historial.png", 20, 20);
         estilizarBotonNavegacion(btnStats, "resources/icono_stats.png", 20, 20);
         estilizarBotonNavegacion(btnObjetivos, "resources/icono_objetivos.png", 20, 20);
+        estilizarBotonNavegacion(btnruleta, "resources/icono_ruleta.png", 20, 20);
 
         // Deshabilitar y atenuar el botón correspondiente a la ventana actual
         switch (pantallaActual) {
@@ -63,6 +66,9 @@ public class Recursos {
             case "Objetivos":
                 marcarBotonActivo(btnObjetivos);
                 break;
+            case "Ruleta":
+            	marcarBotonActivo(btnruleta);
+            	break;
         }
 
         // Configurar los listeners para navegar y cerrar la ventana actual
@@ -90,12 +96,20 @@ public class Recursos {
             new VentanaObjetivos().setVisible(true);
             ventanaActual.dispose();
         });
+        
+        btnruleta.addActionListener(e -> {
+            new RuletaFotos().setVisible(true);
+            ventanaActual.dispose();
+        });
+        
+        
 
         panelSur.add(btnProgreso);
         panelSur.add(btnRutinas);
         panelSur.add(btnHistorial);
         panelSur.add(btnStats);
         panelSur.add(btnObjetivos);
+        panelSur.add(btnruleta);
 
         return panelSur;
     }

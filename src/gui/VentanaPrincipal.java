@@ -26,6 +26,7 @@ public class VentanaPrincipal extends JFrame {
 	private JButton historial = new JButton("Historial");
 	private JButton stats = new JButton("Estadísticas");
 	private JButton objetivos = new JButton("Objetivos");
+	private JButton ruleta = new JButton("Ruleta");
 	
 	public VentanaPrincipal() {
 		setSize(400,600);
@@ -35,7 +36,7 @@ public class VentanaPrincipal extends JFrame {
 		setLayout(new BorderLayout());
 		
 		JPanel panelPrincipal = new JPanel();
-		panelPrincipal.setLayout(new GridLayout(5,1,5,5));
+		panelPrincipal.setLayout(new GridLayout(6,1,5,5));
 		//Mis rutinas, Progreso, Perfil
 		panelPrincipal.setBackground(Colores.NEGRO_CARBON.getColor());
 		add(panelPrincipal, BorderLayout.CENTER);
@@ -66,6 +67,7 @@ public class VentanaPrincipal extends JFrame {
 		formatoBoton(historial, "resources/icono_historial.png", 40, 40);
 		formatoBoton(stats, "resources/icono_stats.png", 40, 40);
 		formatoBoton(objetivos, "resources/icono_objetivos.png", 40, 40);
+		formatoBoton(ruleta, "resources/icono_ruleta.png", 40, 40);
 
 
 		panelPrincipal.add(progreso);
@@ -73,6 +75,7 @@ public class VentanaPrincipal extends JFrame {
 		panelPrincipal.add(historial);
 		panelPrincipal.add(stats);
 		panelPrincipal.add(objetivos);
+		panelPrincipal.add(ruleta);
 		
 		progreso.addActionListener(e-> {
 			VentanaSeguimiento v2=new VentanaSeguimiento();
@@ -99,6 +102,12 @@ public class VentanaPrincipal extends JFrame {
 			VentanaObjetivos v2=new VentanaObjetivos();
 			this.dispose();
 			v2.setVisible(true);
+		});
+		
+		ruleta.addActionListener(e -> {
+		    RuletaFotos v2 = new RuletaFotos();
+		    this.dispose();
+		    v2.setVisible(true);
 		});
 		
         Recursos.configurarAtajoCerrar(this);
