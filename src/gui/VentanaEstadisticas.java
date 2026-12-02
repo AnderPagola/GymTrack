@@ -91,8 +91,23 @@ public class VentanaEstadisticas extends JFrame {
 		panelContenido.add(label, BorderLayout.NORTH);
 		panelGeneral.add(panelContenido, BorderLayout.CENTER);
 		
-		ImageIcon icono = new ImageIcon("resources/icono_portada.png");
-		JLabel lblIcono = new JLabel(icono);
+		//Icono de la portada
+		ImageIcon icono = new ImageIcon("resources/icono_portada_stats.png");
+
+		Image imagen = icono.getImage();
+		int anchoOriginal = icono.getIconWidth();
+		int altoOriginal = icono.getIconHeight();
+		double escala = Math.min(420.0 / anchoOriginal, 420.0 / altoOriginal);
+
+		int nuevoAncho = (int) (anchoOriginal * escala);
+		int nuevoAlto = (int) (altoOriginal * escala);
+		Image imagenReducida = imagen.getScaledInstance(nuevoAncho, nuevoAlto, Image.SCALE_SMOOTH);
+		ImageIcon iconoPequeno = new ImageIcon(imagenReducida);
+
+		JLabel lblIcono = new JLabel(iconoPequeno);
+		lblIcono.setHorizontalAlignment(SwingConstants.CENTER);
+		lblIcono.setVerticalAlignment(SwingConstants.CENTER);
+
 		panelContenido.add(lblIcono, BorderLayout.CENTER);
 		
 		String[] stats = {
@@ -111,9 +126,10 @@ public class VentanaEstadisticas extends JFrame {
 			String seleccion = (String) box.getSelectedItem();
 			panelContenido.removeAll();
 			
-//			if(seleccion.equals("")) {
-//				label.setText("");
-			if(seleccion.equals("Volumen de la semana")) {
+			if(seleccion.equals("")) {
+				panelContenido.add(label, BorderLayout.NORTH);
+			    panelContenido.add(lblIcono, BorderLayout.CENTER);
+			} else if(seleccion.equals("Volumen de la semana")) {
 				VolumenSemana();
 //				label.setText("VOLUMEN DE LA SEMANA");
 			} else if(seleccion.equals("Tiempo entrenamiento")) {
