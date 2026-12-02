@@ -40,6 +40,16 @@ public class RuletaFotos extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(Colores.NEGRO_CARBON.getColor());
+        
+        // LA HORA
+        JLabel reloj = Recursos.crearReloj();
+
+        JPanel panelHora = new JPanel(new BorderLayout());
+        panelHora.setBackground(Colores.NEGRO_CARBON.getColor());
+
+        panelHora.add(reloj, BorderLayout.EAST);
+
+        add(panelHora, BorderLayout.NORTH);
 
         foto = new JLabel(fotos[0]);
         foto.setHorizontalAlignment(SwingConstants.CENTER);
