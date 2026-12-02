@@ -98,7 +98,9 @@ public class Recursos {
         });
         
         btnruleta.addActionListener(e -> {
-            new RuletaFotos().setVisible(true);
+        	RuletaFotos ruleta = new RuletaFotos();
+            ruleta.setLocation(ventanaActual.getLocation());
+            ruleta.setVisible(true);
             ventanaActual.dispose();
         });
         
